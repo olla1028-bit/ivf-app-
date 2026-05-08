@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#8B5E52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아기다리고기다리">
+<title>아기다리고기다리 🌸</title>
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;아기다리고기다리&quot;,&quot;short_name&quot;:&quot;아기다리&quot;,&quot;theme_color&quot;:&quot;#8B5E52&quot;,&quot;background_color&quot;:&quot;#FFF8F0&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;start_url&quot;:&quot;/&quot;}">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --cream:#FFF8F0;--peach:#FFE8D6;--rose:#FFD6D6;--mint:#D6F5EC;--sky:#D6EEFF;--lav:#EDE0FF;--yellow:#FFF3C4;
+  --brown:#8B5E52;--brownlt:#C49A8C;--text:#5C3D35;--text2:#8B6B63;--text3:#B39B95;
+  --border:#F0D9CE;--white:#FFFCFA;
+  --green:#2E7D62;--green-bg:#D6F5EC;
+  --red:#8B2020;--red-bg:#FFE8E8;
+  --gold:#B8860B;--gold-bg:#FFF8DC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+.app{max-width:680px;margin:0 auto;padding:12px 14px 80px}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;gap:10px;padding:12px 0 13px;border-bottom:2px dashed var(--border);margin-bottom:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--rose));border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 2px 8px rgba(139,94,82,.15)}
+.app-name{font-family:'Gowun Batang',serif;font-size:18px;color:var(--brown)}
+.app-sub{font-size:11px;color:var(--text3);margin-top:1px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;background:var(--white);border-top:1.5px solid var(--border);display:grid;grid-template-columns:repeat(6,1fr);gap:0;z-index:100;padding:6px 4px 8px;box-shadow:0 -4px 20px rgba(139,94,82,.08)}
+.bnav{border:none;background:transparent;color:var(--text3);cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:10px;transition:all .15s;width:100%}
+.bnav .bni{font-size:18px;line-height:1}
+.bnav:hover{background:var(--peach);color:var(--brown)}
+.bnav.on{color:var(--brown)}
+.bnav.on .bni{transform:scale(1.15)}
+
+/* PAGE */
+.page{display:none}.page.on{display:block}
+
+/* SUB NAV (top row for more sections) */
+.sub-nav-bar{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
+.sub-nav-bar::-webkit-scrollbar{display:none}
+.snb{font-size:11px;padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);color:var(--text2);cursor:pointer;white-space:nowrap;font-family:'Noto Sans KR',sans-serif;flex-shrink:0;transition:all .15s}
+.snb:hover{background:var(--peach)}
+.snb.on{background:var(--brown);color:#FFF8F0;border-color:var(--brown)}
+
+/* CARDS */
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:18px;padding:.9rem 1rem;margin-bottom:11px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 2px 12px rgba(139,94,82,.07)}
+.ct{font-size:13px;font-weight:500;color:var(--brown);margin-bottom:9px;display:flex;align-items:center;gap:5px}
+
+/* PILLS */
+.pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
+.pm{background:var(--mint);color:#2E7D62}.pp{background:var(--peach);color:#8B5E32}
+.pr{background:var(--rose);color:#8B3A3A}.pl{background:var(--lav);color:#5E3D8B}
+.py{background:var(--yellow);color:#7A6020}.psk{background:var(--sky);color:#2E5F8B}
+.pbr{background:var(--brown);color:#FFF8F0}.pg{background:var(--green-bg);color:var(--green)}
+.prd{background:var(--red-bg);color:var(--red)}.pgold{background:var(--gold-bg);color:var(--gold);border:1px solid #DAA520}
+
+/* FORM */
+input,select,textarea{font-size:12px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--cream);color:var(--text);width:100%;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--brownlt)}
+textarea{resize:vertical;min-height:60px}
+.frow{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.frow label{font-size:12px;color:var(--text2);min-width:72px;flex-shrink:0}
+
+/* BUTTONS */
+.btn{font-size:12px;padding:7px 13px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);color:var(--text);cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .15s}
+.btn:hover{background:var(--peach)}.btn-f{background:var(--brown);color:#FFF8F0;border-color:var(--brown)}
+.btn-f:hover{background:#7A5248}.btn-sm{font-size:11px;padding:4px 9px;border-radius:8px}
+.btn-g{background:var(--green-bg);color:var(--green);border-color:#A8D8A8}
+.btn-r{background:var(--red-bg);color:var(--red);border-color:#F5B8B8}
+
+/* NOTICE */
+.notice{background:var(--yellow);border:1px solid #F0E4A0;border-radius:12px;padding:8px 12px;font-size:11px;color:#7A6020;line-height:1.6;margin-bottom:10px}
+.warn{background:var(--red-bg);border:1px solid #F5B8B8;border-radius:12px;padding:8px 12px;font-size:11px;color:var(--red);line-height:1.6;margin-bottom:10px}
+.info{background:var(--mint);border:1px solid #A8D8A8;border-radius:12px;padding:8px 12px;font-size:11px;color:#2E7D62;line-height:1.6;margin-bottom:10px}
+
+/* METRIC GRID */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px}
+.mc{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:.75rem;text-align:center}
+.mc-i{font-size:18px;margin-bottom:3px}.mc-v{font-size:19px;font-weight:500;color:var(--brown)}.mc-l{font-size:10px;color:var(--text3);margin-top:1px}
+
+/* STAGE */
+.stg-row{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.stg-c{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;border:1.5px solid}
+.stg-done{background:var(--mint);color:#2E7D62;border-color:#A8D8A8}
+.stg-cur{background:var(--peach);color:var(--brown);border-color:var(--brownlt)}
+.stg-todo{background:var(--cream);color:var(--text3);border-color:var(--border)}
+.pbar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:3px}
+.pfill{height:100%;border-radius:3px;background:var(--brownlt)}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.chead{text-align:center;font-size:10px;color:var(--text3);padding:3px 0;font-weight:500}
+.cday{text-align:center;font-size:11px;padding:5px 2px;border-radius:9px;cursor:pointer;position:relative;min-height:32px;transition:background .15s}
+.cday:hover{background:var(--peach)}
+.cday.today{background:var(--peach);color:var(--brown);font-weight:500;border:1.5px solid var(--brownlt)}
+.cday.sel{border:2px solid var(--brown)}
+.cday.hev::after,.cday.mev::after,.cday.bev::after{content:'';width:5px;height:5px;border-radius:50%;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.cday.hev::after{background:var(--brown)}.cday.mev::after{background:#2E7D62}.cday.bev::after{background:var(--brown);box-shadow:4px 0 0 #2E7D62}
+.ev-it{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;background:var(--cream);border-radius:10px;margin-bottom:4px;border:1px solid var(--border)}
+.ev-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+
+/* MAP */
+.mapbox{background:#F5F0EA;border-radius:16px;border:1.5px solid var(--border);position:relative;overflow:hidden;height:240px;margin-bottom:10px}
+.mpin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.pbub{font-size:9px;font-weight:500;padding:2px 6px;border-radius:7px;margin-bottom:1px;white-space:nowrap;border:1px solid}
+.pbub-h{background:var(--peach);color:#8B5E32;border-color:#F5C9A8}
+.pbub-p{background:var(--mint);color:#2E7D62;border-color:#A8D8A8}
+.ptail{width:2px;height:7px}.pdot{width:9px;height:9px;border-radius:50%;border:2px solid #fff;margin-top:1px}
+.myou{position:absolute;transform:translate(-50%,-50%)}
+.ycore{width:12px;height:12px;border-radius:50%;background:#D85A30;border:2px solid #fff}
+.yring{width:26px;height:26px;border-radius:50%;border:2px solid rgba(216,90,48,.3);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* HOSPITAL */
+.hc{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:.875rem;margin-bottom:8px;cursor:pointer;transition:border-color .18s}
+.hc:hover{border-color:var(--brownlt)}.hc.sel{border-color:var(--brown);border-width:2px}
+.hc-det{display:none;margin-top:9px;padding-top:9px;border-top:1.5px dashed var(--border)}
+.hc-det.open{display:block}
+.stars{color:#D85A30;font-size:12px}
+
+/* DRUG */
+.drug-it{display:flex;gap:7px;padding:9px 0;border-bottom:1.5px dashed var(--border);align-items:center}
+.drug-it:last-child{border:none}
+.dico{width:34px;height:34px;border-radius:11px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dbar{height:5px;background:var(--border);border-radius:3px;margin-top:3px;overflow:hidden}
+.dfill{height:100%;border-radius:3px;background:var(--brownlt)}
+
+/* ALARM */
+.al-it{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1.5px dashed var(--border)}
+.al-it:last-child{border:none}
+.al-time{background:var(--peach);color:var(--brown);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:500;min-width:62px;text-align:center;border:1px solid var(--border)}
+.al-ring{display:none;background:var(--rose);border-radius:16px;padding:12px;margin-bottom:10px;border:1.5px solid #F5B8B8}
+.al-ring.show{display:block}
+.sw{width:36px;height:20px;border-radius:10px;cursor:pointer;position:relative;border:none;transition:background .2s;flex-shrink:0}
+.sw::after{content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:2px;transition:left .2s}
+.sw.on{background:var(--brownlt)}.sw.on::after{left:18px}.sw.off{background:#D3C9C4}.sw.off::after{left:2px}
+
+/* COMMUNITY */
+.post{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:.875rem;margin-bottom:8px}
+.post-hd{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.avt{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+
+/* FOOD GRID */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:7px;margin-bottom:10px}
+.food-card{border-radius:12px;padding:8px 6px;text-align:center;border:1.5px solid transparent}
+.food-card.good{background:var(--green-bg);border-color:#A8D8A8}
+.food-card.bad{background:var(--red-bg);border-color:#F5B8B8}
+
+/* SUPP */
+.supp-it{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1.5px dashed var(--border)}
+.supp-it:last-child{border:none}
+.supp-ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.imp-bar{height:4px;background:var(--border);border-radius:2px;margin-top:3px;overflow:hidden}
+.imp-fill{height:100%;border-radius:2px}
+
+/* BAN */
+.ban-it{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:12px;margin-bottom:7px;border:1px solid}
+.ban-it.danger{background:var(--red-bg);border-color:#F5B8B8}
+.ban-it.caution{background:var(--yellow);border-color:#F0E4A0}
+
+/* EXERCISE CANVAS */
+.anim-stage{width:100%;height:200px;position:relative;overflow:hidden;border-radius:14px;margin-bottom:10px}
+.anim-stage canvas{display:block;width:100%;height:100%}
+
+/* EMBRYO */
+.embryo-canvas-wrap{width:100%;height:190px;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:14px;margin-bottom:10px;border:1.5px dashed var(--border);overflow:hidden;position:relative}
+.embryo-canvas-wrap canvas{display:block}
+.grade-display{border-radius:18px;padding:1rem;margin-bottom:11px;text-align:center;border:2px solid}
+.grade-A{background:linear-gradient(135deg,#D6F5EC,#E8FFF5);border-color:#A8D8A8}
+.grade-B{background:linear-gradient(135deg,var(--sky),#EAF5FF);border-color:#A8D0F0}
+.grade-C{background:linear-gradient(135deg,var(--yellow),#FFFAE0);border-color:#E0D080}
+.grade-D{background:linear-gradient(135deg,var(--rose),#FFEAEA);border-color:#F0A8A8}
+.crit-card{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:.75rem;text-align:center}
+.crit-bar{height:5px;background:var(--border);border-radius:3px;margin-top:4px;overflow:hidden}
+.crit-fill{height:100%;border-radius:3px;transition:width .6s}
+.score-bar{height:11px;background:var(--border);border-radius:6px;overflow:hidden}
+.score-fill{height:100%;border-radius:6px;transition:width 1s cubic-bezier(.34,1.56,.64,1)}
+
+/* TWW BOX */
+.tww-box{background:var(--lav);border:1.5px solid #C8B4F0;border-radius:17px;padding:1rem;margin-bottom:11px;text-align:center}
+
+/* COMPARE */
+.cmp-card{border:1.5px solid var(--border);border-radius:13px;padding:.875rem;background:var(--white)}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed var(--border);font-size:11px}
+.cmp-row:last-child{border:none}.cbest{color:#2E7D62;font-weight:500}
+
+/* STAT BARS */
+.bar-track{height:12px;background:var(--border);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--brownlt);transition:width .5s}
+
+/* SUBSIDY */
+.sub-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--border)}
+.sub-row:last-child{border:none}
+.sub-row span:first-child{color:var(--text2)}.sub-row span:last-child{font-weight:500}
+
+/* CHAT */
+.chat-list{display:flex;flex-direction:column;gap:7px;max-height:140px;overflow-y:auto;margin-bottom:9px}
+.cmsg{display:flex;align-items:flex-end;gap:6px}.cmsg.me{flex-direction:row-reverse}
+.cav2{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;border:2px solid}
+.ctxt{max-width:75%;font-size:11px;line-height:1.5;padding:6px 9px;border-radius:11px;border:1px solid var(--border)}
+.cmsg:not(.me) .ctxt{background:#F5F9FF;border-color:#7DC5FF;border-radius:0 11px 11px 11px}
+.cmsg.me .ctxt{background:#FFF5F8;border-color:#FFB3C6;border-radius:11px 0 11px 11px}
+
+/* ANIMATIONS */
+@keyframes hb{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}}
+.hb{animation:hb 1.8s ease-in-out infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5DCAA5;animation:pulse 1.8s ease-in-out infinite;vertical-align:middle}
+
+.sep{border:none;border-top:1.5px dashed var(--border);margin:9px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">🌸</div>
+  <div>
+    <div class="app-name">아기다리고기다리</div>
+    <div class="app-sub">시험관아기 여정 함께해요 <span class="hb">💕</span></div>
+  </div>
+  <div style="margin-left:auto;font-size:10px;color:var(--text3);text-align:right">오늘도<br>화이팅 ✨</div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page on">
+  <div class="tww-box">
+    <div style="font-size:11px;color:#7B5EA7;margin-bottom:5px">🌙 이식 후 대기 중 (투웹)</div>
+    <div style="font-size:40px;font-weight:500;color:#5E3D8B;line-height:1.1">D+8</div>
+    <div style="font-size:12px;color:#7B5EA7;margin-top:4px">임신 확인까지 <strong>6일</strong> 남았어요</div>
+    <div style="font-size:12px;color:#9B7AB7;margin-top:8px;line-height:1.6">"오늘도 잘 버티고 있어요. 몸도 마음도 참 많이 수고했어요 💜"</div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-top:10px">
+      <button class="btn btn-sm" style="background:var(--lav);color:#5E3D8B;border-color:#C8B4F0" onclick="go('community')">투웹 응원방 💜</button>
+      <button class="btn btn-sm" style="background:var(--lav);color:#5E3D8B;border-color:#C8B4F0" onclick="go('exercise')">같이 운동 🌸</button>
+    </div>
+  </div>
+  <div class="mgrid">
+    <div class="mc"><div class="mc-i">🌱</div><div class="mc-v" style="font-size:13px">배아이식</div><div class="mc-l">현재 단계</div></div>
+    <div class="mc"><div class="mc-i">📅</div><div class="mc-v">3건</div><div class="mc-l">오늘 일정</div></div>
+    <div class="mc"><div class="mc-i">💊</div><div class="mc-v">3종</div><div class="mc-l">오늘 투약</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🌷 오늘 일정</div>
+    <div class="ev-it"><div class="ev-dot" style="background:var(--brown)"></div><div style="flex:1;font-size:12px"><span style="font-weight:500">황체 호르몬 질정</span><br><span style="font-size:10px;color:var(--text3)">💊 루티너스 100mg</span></div><div style="font-size:10px;color:var(--text3)">08:00</div></div>
+    <div class="ev-it"><div class="ev-dot" style="background:#2E7D62"></div><div style="flex:1;font-size:12px"><span style="font-weight:500">프로게스테론 주사</span><br><span style="font-size:10px;color:var(--text3)">🏥 병원 방문</span></div><div style="font-size:10px;color:var(--text3)">10:00</div></div>
+    <div class="ev-it"><div class="ev-dot" style="background:#5E3D8B"></div><div style="flex:1;font-size:12px"><span style="font-weight:500">엽산 복용</span><br><span style="font-size:10px;color:var(--text3)">💊 400mcg</span></div><div style="font-size:10px;color:var(--text3)">09:00</div></div>
+  </div>
+  <div class="card"><div class="ct">✨ 시술 진행 단계</div><div id="home-stages"></div></div>
+  <div class="card" style="background:var(--lav);border-color:#C8B4F0">
+    <div style="font-size:13px;font-weight:500;color:#5E3D8B;margin-bottom:5px">오늘의 응원 💜</div>
+    <div style="font-size:12px;color:#7B5EA7;line-height:1.7">"한 걸음 한 걸음이 모두 용감한 발걸음이에요. 오늘도 정말 잘하고 있어요."</div>
+  </div>
+</div>
+
+<!-- ═══ SCHEDULE ═══ -->
+<div id="page-schedule" class="page">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+      <button class="btn btn-sm" onclick="chMon(-1)">◀</button>
+      <div style="font-size:14px;font-weight:500" id="cal-title"></div>
+      <button class="btn btn-sm" onclick="chMon(1)">▶</button>
+    </div>
+    <div class="cal-grid" id="cal-heads"></div>
+    <div class="cal-grid" id="cal-body"></div>
+    <div style="display:flex;gap:10px;margin-top:7px">
+      <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:var(--brown);display:inline-block"></span>병원</span>
+      <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#2E7D62;display:inline-block"></span>투약</span>
+    </div>
+    <div id="cal-ev-list" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><div class="ct">🌱 시술 타임라인</div><div id="cal-stages"></div></div>
+  <div class="card">
+    <div class="ct">➕ 일정 추가</div>
+    <div class="frow"><label>날짜</label><input type="date" id="ev-date" style="flex:2"></div>
+    <div class="frow"><label>내용</label><input type="text" id="ev-title" placeholder="예) 난포 초음파 검사" style="flex:2"></div>
+    <div class="frow"><label>시간</label><input type="time" id="ev-time" style="flex:2"></div>
+    <div class="frow"><label>종류</label><select id="ev-type" style="flex:2"><option value="hospital">🏥 병원</option><option value="med">💊 투약</option><option value="check">🩺 검사</option></select></div>
+    <div class="frow"><label>메모</label><input type="text" id="ev-note" placeholder="메모" style="flex:2"></div>
+    <button class="btn btn-f" onclick="addEv()" style="width:100%;margin-top:3px">🌷 일정 등록</button>
+  </div>
+</div>
+
+<!-- ═══ HOSPITAL ═══ -->
+<div id="page-hospital" class="page">
+  <div class="sub-nav-bar" id="hosp-snb">
+    <button class="snb on" onclick="hospTab('map')">🗺️ 병원 지도</button>
+    <button class="snb" onclick="hospTab('review')">💬 후기</button>
+    <button class="snb" onclick="hospTab('compare')">⚖️ 병원 비교</button>
+  </div>
+  <div id="hosp-map-sec">
+    <div class="card" style="padding:.7rem .9rem;margin-bottom:9px">
+      <div style="display:flex;gap:5px">
+        <input id="map-search" placeholder="병원명, 지역 검색..." style="flex:1">
+        <button class="btn btn-sm btn-f" onclick="doSearch()">검색</button>
+        <button class="btn btn-sm" onclick="alert('GPS 연동 시 내 주변 병원을 자동으로 찾아드려요 🌸')">📍</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px" id="map-fbar"></div>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <div id="map-grid-el"></div><div id="map-pins"></div>
+      <div class="myou" style="left:50%;top:52%"><div class="yring"></div><div class="ycore"></div></div>
+      <div style="position:absolute;bottom:7px;left:7px;background:rgba(255,248,240,.92);padding:4px 8px;border-radius:8px;border:1px solid var(--border);display:flex;gap:8px;font-size:9px;color:var(--text3)"><span>🏥 난임병원</span><span>💊 약국</span></div>
+    </div>
+    <div id="hospital-list"></div>
+  </div>
+  <div id="hosp-review-sec" style="display:none">
+    <div class="sub-nav-bar" id="rev-snb">
+      <button class="snb on" onclick="revTab('h')">병원별</button>
+      <button class="snb" onclick="revTab('d')">진료의별</button>
+      <button class="snb" onclick="revTab('w')">후기 작성</button>
+    </div>
+    <div id="rev-content"></div>
+  </div>
+  <div id="hosp-compare-sec" style="display:none">
+    <div class="card">
+      <div class="ct">⚖️ 병원 비교</div>
+      <div style="display:flex;gap:7px;align-items:center;margin-bottom:11px;flex-wrap:wrap">
+        <select id="cmp-a" onchange="renderCmp()" style="flex:1;min-width:120px"></select>
+        <span style="font-size:13px;color:var(--text3);font-weight:500">VS</span>
+        <select id="cmp-b" onchange="renderCmp()" style="flex:1;min-width:120px"></select>
+      </div>
+      <div id="cmp-result"></div>
+    </div>
+    <div class="card" id="cmp-chart-wrap" style="display:none">
+      <div class="ct">📊 레이더 비교</div>
+      <div style="position:relative;width:100%;height:220px"><canvas id="radarC" role="img" aria-label="병원 비교 레이더 차트"></canvas></div>
+      <div id="radar-leg" style="display:flex;justify-content:center;gap:16px;margin-top:7px;font-size:11px;color:var(--text2)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WELLNESS ═══ -->
+<div id="page-wellness" class="page">
+  <div class="sub-nav-bar" id="well-snb">
+    <button class="snb on" onclick="wellTab('diet')">🥗 식단</button>
+    <button class="snb" onclick="wellTab('supp')">💊 영양제</button>
+    <button class="snb" onclick="wellTab('ban')">🚫 금기</button>
+  </div>
+  <div class="card" style="padding:.7rem .9rem;margin-bottom:10px">
+    <div style="font-size:11px;color:var(--text2);margin-bottom:6px">현재 시술 단계</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap" id="well-stage-sel"></div>
+  </div>
+  <div id="well-diet-sec"><div id="diet-content"></div></div>
+  <div id="well-supp-sec" style="display:none"><div id="supp-content"></div></div>
+  <div id="well-ban-sec" style="display:none">
+    <div class="sub-nav-bar" id="ban-snb">
+      <button class="snb on" onclick="banTab('food')">🚫 금기 식품</button>
+      <button class="snb" onclick="banTab('drug')">💊 금기 약물</button>
+      <button class="snb" onclick="banTab('habit')">⚠️ 생활 주의</button>
+    </div>
+    <div id="ban-food-sec"></div>
+    <div id="ban-drug-sec" style="display:none"></div>
+    <div id="ban-habit-sec" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ═══ COMMUNITY ═══ -->
+<div id="page-community" class="page">
+  <div class="sub-nav-bar" id="comm-snb">
+    <button class="snb on" onclick="commTab('feed')">전체</button>
+    <button class="snb" onclick="commTab('tww')">💜 투웹 응원방</button>
+    <button class="snb" onclick="commTab('protocol')">💉 프로토콜</button>
+    <button class="snb" onclick="commTab('success')">🎉 성공 스토리</button>
+    <button class="snb" onclick="commTab('write')">✍️ 글쓰기</button>
+  </div>
+  <div id="comm-feed-sec"><div id="post-list"></div></div>
+  <div id="comm-tww-sec" style="display:none">
+    <div class="card" style="background:var(--lav);border-color:#C8B4F0;text-align:center;padding:1rem">
+      <div style="font-size:13px;font-weight:500;color:#5E3D8B;margin-bottom:4px">💜 투웹 응원방</div>
+      <div style="font-size:11px;color:#7B5EA7;line-height:1.7">이식 후 대기 중인 모두를 응원해요.</div>
+    </div>
+    <div id="tww-posts"></div>
+  </div>
+  <div id="comm-protocol-sec" style="display:none"><div class="notice">실제 처방 경험 공유예요. 의사 처방을 대체하지 않아요 🌿</div><div id="protocol-list"></div></div>
+  <div id="comm-success-sec" style="display:none">
+    <div class="card" style="background:var(--yellow);border-color:#F0E4A0;text-align:center;padding:1rem">
+      <div style="font-size:13px;font-weight:500;color:#7A6020;margin-bottom:3px">🎉 성공 스토리 아카이브</div>
+    </div>
+    <div id="success-list"></div>
+  </div>
+  <div id="comm-write-sec" style="display:none">
+    <div class="card">
+      <div class="ct">🌸 익명 글쓰기</div>
+      <div class="notice">닉네임 자동 생성, 개인정보 저장 안 해요 🌷</div>
+      <div class="frow"><label>게시판</label><select id="wr-board" style="flex:2"><option value="feed">전체</option><option value="tww">투웹 응원방</option><option value="protocol">프로토콜</option><option value="success">성공 스토리</option></select></div>
+      <div class="frow"><label>제목</label><input id="wr-title" placeholder="제목" style="flex:2"></div>
+      <textarea id="wr-body" placeholder="따뜻하게 나눠주세요 🌸" style="width:100%;margin-bottom:8px"></textarea>
+      <button class="btn btn-f" onclick="submitPost()" style="width:100%">🌷 익명으로 올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXERCISE (TOGETHER) ═══ -->
+<div id="page-exercise" class="page">
+  <div class="card" style="padding:.7rem .9rem;margin-bottom:10px;display:flex;align-items:center;gap:9px">
+    <div style="width:34px;height:34px;border-radius:50%;background:#FFF5F8;border:2px solid #FFB3C6;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🌸</div>
+    <div style="flex:1"><div style="font-size:12px;font-weight:500"><span class="pulse-dot" style="margin-right:4px"></span>봄날꽃 친구</div><div style="font-size:10px;color:var(--text3)">투웹 D+6 · 오늘 산책 20분 완료!</div></div>
+    <span style="font-size:11px;color:var(--green);background:var(--green-bg);padding:3px 8px;border-radius:20px;border:1px solid #A8D8A8">함께 중</span>
+  </div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px" id="ex-tabs2"></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px dashed var(--border);background:var(--cream)">
+      <div style="font-size:13px;font-weight:500;color:var(--brown)" id="ex-stage-ttl">🚶 같이 걷기</div>
+      <div style="font-size:11px;background:var(--peach);color:var(--brown);border-radius:20px;padding:3px 10px;border:1px solid var(--border)" id="ex-timer">⏱ 20분</div>
+    </div>
+    <div class="anim-stage"><canvas id="ex-canvas" width="680" height="200"></canvas></div>
+    <div style="padding:12px 14px;border-top:1.5px dashed var(--border);background:var(--cream)">
+      <div style="display:flex;gap:4px;margin-bottom:7px" id="ex-sdots"></div>
+      <div style="font-size:12px;color:var(--text);line-height:1.7;margin-bottom:8px" id="ex-stxt"></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-sm" onclick="exPrev()">◀ 이전</button><button class="btn btn-sm btn-f" style="flex:1" onclick="exNext()">다음 ▶</button></div>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;padding:10px 14px;border-top:1.5px dashed var(--border)" id="ex-effs"></div>
+  </div>
+  <div class="card">
+    <div class="ct">💬 친구와 대화해요</div>
+    <div class="chat-list" id="ex-chat-list"></div>
+    <div style="display:flex;gap:6px">
+      <input id="ex-cinp" placeholder="응원 메시지 🌸" style="flex:1" onkeydown="if(event.key==='Enter')exSendChat()">
+      <button class="btn btn-f btn-sm" onclick="exSendChat()">전송 🌷</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EMBRYO GRADER ═══ -->
+<div id="page-embryo" class="page">
+  <div class="sub-nav-bar" id="emb-snb">
+    <button class="snb on" onclick="embTab('d3')">🔬 Day 3 판별</button>
+    <button class="snb" onclick="embTab('blasto')">🫧 배반포 판별</button>
+    <button class="snb" onclick="embTab('guide')">📋 등급 가이드</button>
+    <button class="snb" onclick="embTab('myemb')">📂 내 배아 기록</button>
+  </div>
+
+  <!-- D3 -->
+  <div id="emb-d3-sec">
+    <div class="notice">채취 후 3일(Day 3) 배아 등급 판별기예요. 진료의의 실제 판단과 다를 수 있으니 참고용으로만 활용해 주세요.</div>
+    <div class="card">
+      <div class="ct">🧬 Day 3 배아 정보 입력</div>
+      <div class="frow"><label>세포 수 (할구)</label><select id="cell-count" onchange="updateD3Preview()" style="flex:2"><option value="0">선택</option><option value="4">4개</option><option value="6">6개</option><option value="7">7개</option><option value="8">8개 (이상적)</option><option value="9">9개</option><option value="10">10개 이상</option><option value="3">3개 이하</option></select></div>
+      <div class="frow"><label>세포 균등도</label><select id="cell-equal" onchange="updateD3Preview()" style="flex:2"><option value="0">선택</option><option value="5">균등 (크기 동일)</option><option value="4">약간 불균등 (10% 이하)</option><option value="3">불균등 (10~25%)</option><option value="2">심한 불균등 (25%+)</option></select></div>
+      <div class="frow"><label>단편화</label><select id="fragmentation" onchange="updateD3Preview()" style="flex:2"><option value="0">선택</option><option value="5">없음 (0%)</option><option value="4">경미 (1~10%)</option><option value="3">중간 (11~25%)</option><option value="2">심각 (26~50%)</option><option value="1">매우 심각 (50%+)</option></select></div>
+      <div class="frow"><label>다핵세포</label><select id="multinuclear" onchange="updateD3Preview()" style="flex:2"><option value="5">없음 (정상)</option><option value="2">일부 관찰</option><option value="1">다수 관찰</option></select></div>
+      <div class="frow"><label>투명대 상태</label><select id="zona" onchange="updateD3Preview()" style="flex:2"><option value="5">정상</option><option value="4">약간 얇음</option><option value="3">두껍거나 불규칙</option><option value="2">손상·균열</option></select></div>
+      <button class="btn btn-f" onclick="calcD3Grade()" style="width:100%;margin-top:4px">🔬 등급 판별하기</button>
+    </div>
+    <div id="d3-result" style="display:none"></div>
+    <div class="card">
+      <div class="ct">🔭 배아 시각화</div>
+      <div class="embryo-canvas-wrap"><canvas id="embryo-canvas" width="360" height="175"></canvas></div>
+      <div id="preview-status" style="text-align:center;font-size:11px;color:var(--text3)">값을 입력하면 배아 모습이 나타나요</div>
+    </div>
+  </div>
+
+  <!-- BLASTO -->
+  <div id="emb-blasto-sec" style="display:none">
+    <div class="notice">Day 5~6 배반포 Gardner 등급 시스템 기반이에요.</div>
+    <div class="card">
+      <div class="ct">🧬 배반포 정보 입력</div>
+      <div style="background:var(--sky);border-radius:11px;padding:9px 11px;margin-bottom:11px;font-size:11px;color:#2E5F8B;line-height:1.6"><strong>Gardner 등급</strong> = 팽창 단계(1~6) × ICM(A/B/C) × TE(A/B/C) · 예: <strong>4AA</strong></div>
+      <div class="frow"><label>팽창 단계</label><select id="blast-exp" onchange="updateBlastoPreview()" style="flex:2"><option value="0">선택</option><option value="1">1 — 초기 배반포 (강 형성 시작)</option><option value="2">2 — 초기 배반포 (강 1/2 미만)</option><option value="3">3 — 완전 배반포</option><option value="4">4 — 팽창 배반포 (이상적)</option><option value="5">5 — 투명대 탈출 시작</option><option value="6">6 — 완전 탈출</option></select></div>
+      <div class="frow"><label>ICM 등급</label><select id="blast-icm" onchange="updateBlastoPreview()" style="flex:2"><option value="0">선택</option><option value="A">A — 세포 많고 조밀 (최우수)</option><option value="B">B — 세포 약간 적음 (양호)</option><option value="C">C — 세포 적고 불명확 (보통)</option></select></div>
+      <div class="frow"><label>TE 등급</label><select id="blast-te" onchange="updateBlastoPreview()" style="flex:2"><option value="0">선택</option><option value="A">A — 세포 많고 조직화 (최우수)</option><option value="B">B — 세포 적고 느슨 (양호)</option><option value="C">C — 세포 매우 적음 (보통)</option></select></div>
+      <div class="frow"><label>Day</label><select id="blast-day" style="flex:2"><option value="5">Day 5 (빠른 발달)</option><option value="6">Day 6 (정상)</option><option value="7">Day 7 (느린 발달)</option></select></div>
+      <button class="btn btn-f" onclick="calcBlastoGrade()" style="width:100%;margin-top:4px">🫧 배반포 등급 판별하기</button>
+    </div>
+    <div id="blasto-result" style="display:none"></div>
+    <div class="card">
+      <div class="ct">🔭 배반포 시각화</div>
+      <div class="embryo-canvas-wrap"><canvas id="blasto-canvas" width="360" height="175"></canvas></div>
+      <div id="blasto-status" style="text-align:center;font-size:11px;color:var(--text3)">값을 입력하면 배반포 모습이 나타나요</div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="emb-guide-sec" style="display:none">
+    <div class="card">
+      <div class="ct">📋 Day 3 등급 기준표</div>
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">
+        <thead><tr style="background:var(--peach)"><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">등급</th><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">세포 수</th><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">단편화</th><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">착상률</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill pm">Grade A</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">8개</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">0~10%</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">35~45%</td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill psk">Grade B</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">6~10개</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">10~25%</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">25~35%</td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill py">Grade C</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">5~7개</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">25~50%</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">15~25%</td></tr>
+          <tr><td style="padding:6px 8px"><span class="pill pr">Grade D</span></td><td style="padding:6px 8px">4개 이하</td><td style="padding:6px 8px">50%+</td><td style="padding:6px 8px">5~15%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ct">🫧 배반포 Gardner 기준</div>
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">
+        <thead><tr style="background:var(--peach)"><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">등급</th><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">의미</th><th style="padding:7px 8px;text-align:left;color:var(--brown);border-bottom:1.5px solid var(--border)">착상률</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill pgold">4AA/5AA</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">최상급</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">55~65%</td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill pm">4AB/4BA</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">우수</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">45~55%</td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:1px dashed var(--border)"><span class="pill psk">4BB/3AA</span></td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">양호</td><td style="padding:6px 8px;border-bottom:1px dashed var(--border)">35~45%</td></tr>
+          <tr><td style="padding:6px 8px"><span class="pill py">3BB~4CC</span></td><td style="padding:6px 8px">보통~미흡</td><td style="padding:6px 8px">10~35%</td></tr>
+        </tbody>
+      </table></div>
+      <div class="notice" style="margin-top:10px;margin-bottom:0">💙 등급에 너무 마음 쓰지 마세요. 낮은 등급도 착상에 성공한 사례가 정말 많아요 🌸</div>
+    </div>
+  </div>
+
+  <!-- MY EMBRYO -->
+  <div id="emb-myemb-sec" style="display:none">
+    <div class="card">
+      <div class="ct">➕ 배아 기록 추가</div>
+      <div class="frow"><label>배아 번호</label><input id="my-num" placeholder="예) 배아 #1" style="flex:2"></div>
+      <div class="frow"><label>단계</label><select id="my-stage" style="flex:2"><option value="D3">Day 3 (8세포기)</option><option value="D5">Day 5 배반포</option><option value="D6">Day 6 배반포</option></select></div>
+      <div class="frow"><label>등급</label><input id="my-grade" placeholder="예) Grade A / 4AA" style="flex:2"></div>
+      <div class="frow"><label>세포 수</label><input id="my-cells" placeholder="예) 8개" style="flex:2"></div>
+      <div class="frow"><label>단편화</label><select id="my-frag" style="flex:2"><option>없음(0%)</option><option>경미(1~10%)</option><option>중간(11~25%)</option><option>심각(26%+)</option></select></div>
+      <div class="frow"><label>동결 여부</label><div style="display:flex;gap:5px"><button class="btn btn-sm" id="frz-n" onclick="setFrz(false)" style="background:var(--peach);color:var(--brown);border-color:var(--brownlt)">신선</button><button class="btn btn-sm" id="frz-y" onclick="setFrz(true)">동결</button></div></div>
+      <div class="frow"><label>메모</label><input id="my-note" placeholder="진료의 코멘트" style="flex:2"></div>
+      <button class="btn btn-f" onclick="addMyEmbryo()" style="width:100%;margin-top:4px">🌸 기록 저장</button>
+    </div>
+    <div class="card">
+      <div class="ct">📋 내 배아 목록</div>
+      <div id="my-embryo-list"><div style="font-size:12px;color:var(--text3);text-align:center;padding:14px">아직 기록된 배아가 없어요 🌿</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MORE (Drug + Alarm + Stats + Subsidy) ═══ -->
+<div id="page-more" class="page">
+  <div class="sub-nav-bar" id="more-snb">
+    <button class="snb on" onclick="moreTab('drug')">💊 약가 비교</button>
+    <button class="snb" onclick="moreTab('alarm')">🔔 투약 알람</button>
+    <button class="snb" onclick="moreTab('stats')">📊 성공률</button>
+    <button class="snb" onclick="moreTab('subsidy')">💰 지원금</button>
+  </div>
+  <!-- DRUG -->
+  <div id="more-drug-sec">
+    <div class="card" style="padding:.7rem .9rem;margin-bottom:9px">
+      <input id="drug-search" placeholder="약물명 검색..." oninput="filterDrugs()" style="margin-bottom:7px">
+      <div style="display:flex;gap:5px;flex-wrap:wrap" id="drug-fbar"></div>
+    </div>
+    <div class="notice">비급여 약가는 병원마다 다를 수 있어요 🌿</div>
+    <div class="card"><div id="drug-list"></div></div>
+  </div>
+  <!-- ALARM -->
+  <div id="more-alarm-sec" style="display:none">
+    <div id="al-ring" class="al-ring"><div style="font-size:13px;font-weight:500;color:#8B3A3A;margin-bottom:3px">🔔 투약 시간이에요!</div><div id="al-ring-body" style="font-size:12px;color:#A32D2D"></div><button class="btn btn-sm btn-r" onclick="dismissAlarm()" style="margin-top:7px">확인했어요 ✓</button></div>
+    <div class="card">
+      <div class="ct">➕ 알람 등록</div>
+      <div class="frow"><label>약물명</label><input id="al-name" placeholder="예) 고나도트로핀" style="flex:2"></div>
+      <div class="frow"><label>용량</label><input id="al-dose" placeholder="예) 150IU" style="flex:2"></div>
+      <div class="frow"><label>투약 방법</label><select id="al-route" style="flex:2"><option>주사(자가)</option><option>경구</option><option>질정</option><option>패치</option></select></div>
+      <div class="frow"><label>알람 시간</label><input type="time" id="al-time" value="08:00" style="flex:2"></div>
+      <div class="frow"><label>반복</label><select id="al-repeat" style="flex:2"><option value="daily">매일</option><option value="weekday">평일만</option></select></div>
+      <div class="frow"><label>메모</label><input id="al-note" placeholder="주의사항" style="flex:2"></div>
+      <button class="btn btn-f" onclick="addAlarm()" style="width:100%">🔔 알람 등록</button>
+    </div>
+    <div class="card"><div class="ct">🌿 등록된 알람</div><div id="alarm-list"></div></div>
+  </div>
+  <!-- STATS -->
+  <div id="more-stats-sec" style="display:none">
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px" id="stat-snb2">
+      <button class="snb on" onclick="statTab('overall')">전체</button>
+      <button class="snb" onclick="statTab('age')">나이별</button>
+      <button class="snb" onclick="statTab('attempt')">횟수별</button>
+      <button class="snb" onclick="statTab('method')">시술별</button>
+    </div>
+    <div id="stat-overall-sec"><div class="mgrid"><div class="mc"><div class="mc-i">🌸</div><div class="mc-v">42%</div><div class="mc-l">신선 1회 성공</div></div><div class="mc"><div class="mc-i">❄️</div><div class="mc-v">38%</div><div class="mc-l">동결 1회 성공</div></div><div class="mc"><div class="mc-i">✨</div><div class="mc-v">78%</div><div class="mc-l">3회 누적 성공</div></div></div><div class="card"><div class="ct">📈 연도별 성공률 추이</div><div style="position:relative;width:100%;height:180px"><canvas id="trendC" role="img" aria-label="연도별 성공률"></canvas></div></div><div class="notice">심평원·대한산부인과학회 공개 통계 기반 참고값이에요 🌷</div></div>
+    <div id="stat-age-sec" style="display:none"><div class="card"><div class="ct">🎂 나이별 성공률</div><div id="age-bars"></div><div style="position:relative;width:100%;height:180px;margin-top:9px"><canvas id="ageC" role="img" aria-label="나이별 성공률"></canvas></div></div></div>
+    <div id="stat-attempt-sec" style="display:none"><div class="card"><div class="ct">🔁 횟수별 누적 성공률</div><div id="attempt-bars"></div><div style="position:relative;width:100%;height:170px;margin-top:9px"><canvas id="attemptC" role="img" aria-label="누적 성공률"></canvas></div></div><div class="notice">포기하지 말아요, 누적 성공률은 계속 올라가요 🌷</div></div>
+    <div id="stat-method-sec" style="display:none"><div class="card"><div class="ct">🔬 시술 방법별 성공률</div><div id="method-bars"></div><div style="position:relative;width:100%;height:200px;margin-top:9px"><canvas id="methodC" role="img" aria-label="시술별 성공률"></canvas></div></div></div>
+  </div>
+  <!-- SUBSIDY -->
+  <div id="more-subsidy-sec" style="display:none">
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px" id="sub-snb2">
+      <button class="snb on" onclick="subTab('national')">국가 지원</button>
+      <button class="snb" onclick="subTab('local')">지자체별</button>
+      <button class="snb" onclick="subTab('calc')">계산기</button>
+    </div>
+    <div id="sub-national-sec"><div id="nat-content"></div></div>
+    <div id="sub-local-sec" style="display:none"><div class="card" style="margin-bottom:9px"><div class="frow"><label>지역 선택</label><select id="region-sel" onchange="showRegion()" style="flex:2"><option value="">-- 선택 --</option><option>서울</option><option>경기</option><option>인천</option><option>부산</option><option>대구</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option></select></div></div><div id="region-info"></div></div>
+    <div id="sub-calc-sec" style="display:none"><div class="card"><div class="ct">🌸 예상 지원금 계산</div><div class="frow"><label>나이</label><div style="display:flex;gap:5px"><button class="btn btn-sm btn-f" id="ca1" onclick="setCA('u44')">44세 이하</button><button class="btn btn-sm" id="ca2" onclick="setCA('o44')">45세 이상</button></div></div><div class="frow"><label>신선 시술</label><select id="calc-fresh" onchange="calcSub()" style="flex:2"><option value="1">1회(처음)</option><option value="2">2회</option><option value="3">3회</option><option value="4">4회 이상</option></select></div><div id="calc-result" style="margin-top:9px"></div></div></div>
+  </div>
+</div>
+
+</div><!-- end app -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav on" onclick="go('home')"><span class="bni">🏠</span>홈</button>
+  <button class="bnav" onclick="go('schedule')"><span class="bni">📅</span>일정</button>
+  <button class="bnav" onclick="go('hospital')"><span class="bni">🏥</span>병원</button>
+  <button class="bnav" onclick="go('wellness')"><span class="bni">🥗</span>웰니스</button>
+  <button class="bnav" onclick="go('community')"><span class="bni">💬</span>커뮤니티</button>
+  <button class="bnav" onclick="go('exercise')"><span class="bni">🤸</span>같이운동</button>
+  <button class="bnav" onclick="go('embryo')"><span class="bni">🔬</span>배아판별</button>
+  <button class="bnav" onclick="go('more')"><span class="bni">⋯</span>더보기</button>
+</nav>
+
+<script>
+/* ══ DATA ══ */
+const TODAY=new Date();function fmtD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const TOD=fmtD(TODAY);let CY=TODAY.getFullYear(),CM=TODAY.getMonth();
+const STAGES=['초기 검사','과배란 유도','난자 채취','수정·배양','배아 이식','임신 확인'];
+const STAGE_NAMES=['시술 전·검사기','과배란 유도기','채취 직후','이식 후(투웹)','임신 초기'];
+const STAGE_KEYS=['pre','stimulation','retrieval','tww','early'];
+let EVENTS=[{date:'2026-04-28',title:'초음파 검사',time:'09:30',type:'hospital',note:'난포 크기 확인'},{date:'2026-04-28',title:'고나도트로핀 150IU',time:'20:00',type:'med',note:''},{date:'2026-04-30',title:'혈액 호르몬 검사',time:'08:00',type:'check',note:'E2 수치'},{date:'2026-05-04',title:'난자 채취 시술',time:'10:00',type:'hospital',note:'금식 필수'},{date:'2026-05-07',title:'배아 이식',time:'10:30',type:'hospital',note:''},{date:'2026-05-21',title:'임신 확인 검사',time:'09:00',type:'check',note:'HCG 수치'}];
+const HOSPITALS=[{id:0,name:'미즈메디병원',type:'hospital',addr:'서울 강서구',dist:'0.8km',open:true,rating:4.7,revs:312,sf:47,frz:43,pgt:62,cf:85,wait:20,eq:5,x:38,y:44,docs:[{name:'김난임',spec:'생식내분비',r:4.8,rv:87,bg:'#FFE8D6',tc:'#8B5E32'}],reviews:[{nick:'별빛토끼',star:5,title:'상담이 너무 친절했어요',body:'김난임 선생님이 하나하나 설명해 주셔서 좋았어요.',tags:['친절']}]},{id:1,name:'차병원 강남',type:'hospital',addr:'서울 강남구',dist:'1.2km',open:true,rating:4.5,revs:487,sf:44,frz:40,pgt:60,cf:90,wait:35,eq:5,x:58,y:38,docs:[{name:'이체외',spec:'생식의학',r:4.5,rv:132,bg:'#FAEEDA',tc:'#633806'}],reviews:[{nick:'봄꽃',star:5,title:'배반포 2개 성공',body:'이체외 선생님 덕분이에요.',tags:['성공']}]},{id:2,name:'마리아의원',type:'hospital',addr:'서울 송파구',dist:'2.1km',open:false,rating:4.6,revs:203,sf:43,frz:38,pgt:null,cf:75,wait:15,eq:4,x:72,y:60,docs:[{name:'정마리아',spec:'난임전문',r:4.7,rv:76,bg:'#D6EEFF',tc:'#2E5F8B'}],reviews:[{nick:'이슬꽃',star:5,title:'자연주기 성공',body:'약 최소화하고 성공!',tags:['성공']}]},{id:3,name:'서울대병원 난임센터',type:'hospital',addr:'서울 종로구',dist:'3.4km',open:true,rating:4.8,revs:556,sf:50,frz:46,pgt:67,cf:95,wait:45,eq:5,x:48,y:28,docs:[{name:'한대학',spec:'생식내분비',r:4.9,rv:210,bg:'#EDE0FF',tc:'#5E3D8B'}],reviews:[{nick:'구름위',star:5,title:'최고의 병원',body:'PGT까지 완벽하게.',tags:['시설좋음']}]},{id:4,name:'제일약국',type:'pharmacy',addr:'서울 강서구',dist:'0.3km',open:true,rating:4.3,revs:42,sf:null,frz:null,pgt:null,cf:null,wait:5,eq:3,x:30,y:58,docs:[],reviews:[]}];
+const DRUGS=[{n:'고나도트로핀 75IU',b:'고날에프',cat:'gonadotropin',u:'1앰플',ins:true,min:8500,max:12000,avg:10000},{n:'고나도트로핀 150IU',b:'퓨어곤',cat:'gonadotropin',u:'1펜',ins:true,min:16000,max:22000,avg:19000},{n:'FSH+LH 150IU',b:'메노퓨어',cat:'gonadotropin',u:'1앰플',ins:false,min:18000,max:26000,avg:22000},{n:'세트로타이드 0.25mg',b:'세트로타이드',cat:'antagonist',u:'1시린지',ins:true,min:22000,max:32000,avg:27000},{n:'가니렐릭스 0.25mg',b:'오르가루트란',cat:'antagonist',u:'1시린지',ins:true,min:20000,max:29000,avg:24500},{n:'HCG 5000IU',b:'오비트렐',cat:'trigger',u:'1시린지',ins:true,min:18000,max:24000,avg:21000},{n:'GnRH 작용제',b:'루크린',cat:'trigger',u:'1앰플',ins:false,min:35000,max:55000,avg:44000},{n:'프로게스테론 질정',b:'루티너스',cat:'progesterone',u:'1정',ins:true,min:2800,max:4500,avg:3600},{n:'프로게스테론 주사',b:'게스트로겔',cat:'progesterone',u:'1앰플',ins:false,min:5500,max:9000,avg:7200},{n:'엽산 400mcg',b:'엽산정',cat:'etc',u:'30정',ins:true,min:2000,max:5000,avg:3500},{n:'DHEA 25mg',b:'각 브랜드',cat:'etc',u:'30캡슐',ins:false,min:25000,max:60000,avg:40000}];
+let ALARMS=[{id:1,n:'고나도트로핀',dose:'150IU',route:'주사(자가)',time:'20:00',rep:'daily',note:'',on:true},{id:2,n:'황체 호르몬 질정',dose:'100mg',route:'질정',time:'08:00',rep:'daily',note:'루티너스',on:true},{id:3,n:'엽산',dose:'400mcg',route:'경구',time:'09:00',rep:'daily',note:'',on:true}];
+const POSTS=[{id:1,nick:'별빛토끼',ab:'#FFE8D6',ac:'#8B5E32',title:'4번째 시도, 배반포 2개 나왔어요!',body:'주치의 선생님이 좋은 등급이라고 하셨어요.',tags:['이식','성공 🎉'],likes:24,board:'feed'},{id:2,nick:'하늘별',ab:'#D6F5EC',ac:'#2E7D62',title:'투웹 8일차… 증상이 달라요',body:'가슴이 좀 묵직한 느낌. 다들 어떠셨어요?',tags:['투웹','감정'],likes:18,board:'tww'},{id:3,nick:'새벽달',ab:'#EDE0FF',ac:'#5E3D8B',title:'고나도트로핀 150IU → 75IU 조정 경험',body:'미즈메디 김난임 선생님 처방. FSH 12.5. 10일 투약 후 난포 12개.',tags:['과배란','투약'],likes:31,board:'protocol'},{id:4,nick:'봄날꽃',ab:'#FFF3C4',ac:'#7A6020',title:'3번째 시도 끝에 성공했어요 🌸',body:'포기하려 했는데 이렇게 됐어요. 모두 응원해요!',tags:['성공 🎉'],likes:87,board:'success'}];
+let userPosts=[];
+const NICKS=['봄날꽃','하늘별','새벽달','따뜻한봄','별빛꽃','은하수','햇살','이슬꽃'];
+const AVTS=[['#FFE8D6','#8B5E32'],['#D6F5EC','#2E7D62'],['#FAEEDA','#633806'],['#EDE0FF','#5E3D8B'],['#D6EEFF','#2E5F8B']];
+const NAT=[{title:'건강보험 급여',rows:[['적용 대상','법적 부부, 44세 이하'],['신선 이식 급여','최대 4회'],['동결 이식 급여','최대 3회'],['본인 부담률','30%'],['1회 본인 부담','약 50~100만원']]},{title:'정부 난임 지원',rows:[['소득 기준','폐지 (2024~)'],['신선 지원 횟수','최대 9회'],['1회 지원금(신선)','최대 110만원'],['1회 지원금(동결)','최대 50만원'],['신청처','주민센터·복지로']]},{title:'세금 혜택',rows:[['의료비 공제','700만원 한도 15%'],['난임 별도 공제','20% 적용 가능']]}];
+const REG={'서울':[['추가 지원','최대 300만원/년'],['소득 기준','폐지(2023~)'],['신청','서울시 임신출산 정보센터']],'경기':[['추가 지원','횟수 무제한 50% 추가'],['소득 기준','중위소득 180%'],['신청','경기도 임신출산육아센터']],'인천':[['추가 지원','1회당 최대 100만원'],['소득 기준','건강보험료 기준'],['신청','인천시 보건소']],'부산':[['추가 지원','최대 5회×50만원'],['소득 기준','중위소득 180%'],['신청','부산시 보건소']],'대구':[['추가 지원','1회당 30~70만원'],['소득 기준','없음'],['신청','대구시 보건소']],'광주':[['추가 지원','최대 200만원/년'],['소득 기준','중위소득 150%'],['신청','광주시 임산부 지원센터']],'대전':[['추가 지원','1회당 최대 80만원'],['소득 기준','없음'],['신청','대전시 보건소']],'울산':[['추가 지원','1회당 최대 100만원'],['소득 기준','건강보험료 기준'],['신청','울산시 보건소']],'세종':[['추가 지원','최대 5회'],['소득 기준','없음'],['신청','세종시청 출산정책과']],'강원':[['추가 지원','1회당 50~100만원'],['소득 기준','중위소득 200%'],['신청','강원도 보건소']],'충북':[['추가 지원','최대 3회×70만원'],['소득 기준','없음'],['신청','충북도 보건소']],'충남':[['추가 지원','1회당 최대 100만원'],['소득 기준','중위소득 180%'],['신청','충남도 여성가족청소년사회서비스원']],'전북':[['추가 지원','1회당 최대 80만원'],['소득 기준','없음'],['신청','전북도 보건소']],'전남':[['추가 지원','최대 5회'],['소득 기준','없음'],['신청','전남도 보건소']],'경북':[['추가 지원','1회당 최대 100만원'],['소득 기준','중위소득 200%'],['신청','경북도 보건소']],'경남':[['추가 지원','1회당 최대 100만원'],['소득 기준','없음'],['신청','경남도 보건소']],'제주':[['추가 지원','최대 3회×100만원'],['소득 기준','없음'],['신청','제주시·서귀포시 보건소']]};
+
+/* ══ NAVIGATION ══ */
+const PAGES=['home','schedule','hospital','wellness','community','exercise','embryo','more'];
+let currentPage='home';
+function go(id){
+  currentPage=id;
+  PAGES.forEach(p=>{document.getElementById('page-'+p).classList.toggle('on',p===id)});
+  document.querySelectorAll('.bnav').forEach((b,i)=>b.classList.toggle('on',PAGES[i]===id));
+  if(id==='home')renderHome();
+  if(id==='schedule')renderCal();
+  if(id==='hospital'){initMap();initCmp();}
+  if(id==='wellness'){renderWellStage();renderDiet();}
+  if(id==='community')renderCommunity();
+  if(id==='exercise'){renderExTabs();startExAnim();}
+  if(id==='more'){renderDrugs();renderAlarms();initStats();renderNational();}
+}
+
+/* ══ HOME ══ */
+function renderHome(){
+  document.getElementById('home-stages').innerHTML=STAGES.map((s,i)=>{
+    const done=i<4,cur=i===4;
+    return`<div class="stg-row"><div class="stg-c ${done?'stg-done':cur?'stg-cur':'stg-todo'}">${done?'✓':i+1}</div><div style="flex:1"><span style="font-size:12px;font-weight:${cur?500:400};color:${done?'var(--text3)':cur?'var(--text)':'var(--text3)'}">${s}</span>${cur?`<div class="pbar"><div class="pfill" style="width:57%"></div></div>`:''}</div>${cur?'<span class="pill pp" style="font-size:9px">진행중</span>':done?'<span class="pill pm" style="font-size:9px">완료</span>':''}</div>`;
+  }).join('');
+}
+
+/* ══ CALENDAR ══ */
+const MONTHS=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const WD=['일','월','화','수','목','금','토'];
+function renderCal(){
+  document.getElementById('cal-title').textContent=CY+'년 '+MONTHS[CM];
+  document.getElementById('cal-heads').innerHTML=WD.map(d=>`<div class="chead">${d}</div>`).join('');
+  const first=new Date(CY,CM,1).getDay(),last=new Date(CY,CM+1,0).getDate();
+  let html='';
+  for(let i=0;i<first;i++)html+='<div></div>';
+  for(let d=1;d<=last;d++){
+    const ds=CY+'-'+String(CM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const hasH=EVENTS.some(e=>e.date===ds&&e.type!=='med'),hasM=EVENTS.some(e=>e.date===ds&&e.type==='med');
+    html+=`<div class="cday${ds===TOD?' today':''}${hasH&&hasM?' bev':hasH?' hev':hasM?' mev':''}" onclick="selDay('${ds}')">${d}</div>`;
+  }
+  document.getElementById('cal-body').innerHTML=html;
+  selDay(TOD);
+  const stg=STAGES.map((s,i)=>{const done=i<4,cur=i===4;return`<div class="stg-row"><div class="stg-c ${done?'stg-done':cur?'stg-cur':'stg-todo'}">${done?'✓':i+1}</div><div style="flex:1"><span style="font-size:12px;color:${done?'var(--text3)':cur?'var(--text)':'var(--text3)'}">${s}</span>${cur?`<div class="pbar"><div class="pfill" style="width:57%"></div></div>`:''}</div>${cur?'<span class="pill pp" style="font-size:9px">진행중</span>':done?'<span class="pill pm" style="font-size:9px">완료</span>':''}</div>`;}).join('');
+  document.getElementById('cal-stages').innerHTML=stg;
+}
+function selDay(ds){
+  const tl={hospital:'🏥',med:'💊',check:'🩺'};
+  const evs=EVENTS.filter(e=>e.date===ds).sort((a,b)=>a.time.localeCompare(b.time));
+  document.getElementById('cal-ev-list').innerHTML=evs.length===0?'<div style="font-size:11px;color:var(--text3);text-align:center;padding:8px">일정이 없어요 🌿</div>':evs.map(e=>`<div class="ev-it"><div class="ev-dot" style="background:${e.type==='med'?'#2E7D62':'var(--brown)'}"></div><div style="flex:1;font-size:11px"><span style="font-weight:500">${e.title}</span><br><span style="font-size:10px;color:var(--text3)">${tl[e.type]||''} ${e.note?'· '+e.note:''}</span></div><div style="font-size:10px;color:var(--text3)">${e.time}</div></div>`).join('');
+}
+function chMon(d){CM+=d;if(CM>11){CM=0;CY++}if(CM<0){CM=11;CY--}renderCal();}
+function addEv(){
+  const date=document.getElementById('ev-date').value,title=document.getElementById('ev-title').value.trim();
+  if(!date||!title)return;
+  EVENTS.push({date,title,time:document.getElementById('ev-time').value||'00:00',type:document.getElementById('ev-type').value,note:document.getElementById('ev-note').value});
+  ['ev-date','ev-title','ev-note'].forEach(id=>document.getElementById(id).value='');
+  renderCal();
+}
+
+/* ══ HOSPITAL MAP ══ */
+let fltType='all',selH=null;
+function hospTab(t){
+  ['map','review','compare'].forEach(s=>document.getElementById('hosp-'+s+'-sec').style.display=s===t?'block':'none');
+  document.querySelectorAll('#hosp-snb .snb').forEach((b,i)=>b.classList.toggle('on',['map','review','compare'][i]===t));
+  if(t==='compare')initCmp();if(t==='review')renderRevH();
+}
+function initMap(){
+  const g=document.getElementById('map-grid-el');
+  g.innerHTML=[20,40,60,80].map(p=>`<div style="position:absolute;left:0;right:0;height:2px;background:#E8DDD4;top:${p}%"></div>`).join('')+[25,50,75].map(p=>`<div style="position:absolute;top:0;bottom:0;width:2px;background:#E8DDD4;left:${p}%"></div>`).join('');
+  const fbLabels=['전체','🏥 난임병원','💊 약국','🟢 진료중','⭐ 평점순'];
+  const fbKeys=['all','hospital','pharmacy','open','top'];
+  document.getElementById('map-fbar').innerHTML=fbLabels.map((n,i)=>`<button class="btn btn-sm${i===0?' btn-f':''}" onclick="setFlt('${fbKeys[i]}',this)">${n}</button>`).join('');
+  renderPins();
+}
+function renderPins(){
+  const f=HOSPITALS.filter(h=>fltType==='all'||(fltType==='hospital'&&h.type==='hospital')||(fltType==='pharmacy'&&h.type==='pharmacy')||(fltType==='open'&&h.open)||(fltType==='top'&&h.rating>=4.6));
+  document.getElementById('map-pins').innerHTML=f.map(h=>`<div class="mpin" style="left:${h.x}%;top:${h.y}%" onclick="selHosp(${h.id})"><div class="pbub ${h.type==='hospital'?'pbub-h':'pbub-p'}">${h.type==='hospital'?'🏥':'💊'} ${h.name.length>7?h.name.slice(0,6)+'…':h.name}</div><div class="ptail" style="background:${h.type==='hospital'?'#C49A8C':'#7FCFB0'}"></div><div class="pdot" style="background:${h.type==='hospital'?'#C49A8C':'#1D9E75'}"></div></div>`).join('');
+  renderHospList(f);
+}
+function renderHospList(list){
+  document.getElementById('hospital-list').innerHTML=(list||HOSPITALS).map(h=>`<div class="hc${selH===h.id?' sel':''}" id="hcard-${h.id}"><div style="display:flex;gap:8px;align-items:flex-start" onclick="toggleH(${h.id})"><div style="width:36px;height:36px;border-radius:11px;background:${h.type==='hospital'?'var(--peach)':'var(--mint)'};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${h.type==='hospital'?'🏥':'💊'}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;display:flex;align-items:center;gap:5px;flex-wrap:wrap">${h.name} ${h.open?'<span class="pill pm" style="font-size:9px">진료중</span>':'<span class="pill pr" style="font-size:9px">종료</span>'}</div><div style="font-size:10px;color:var(--text3);margin-top:1px">${h.addr} · ${h.dist}</div><div style="display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap"><span class="stars">${'★'.repeat(Math.round(h.rating))}</span><span style="font-size:11px;font-weight:500;color:var(--brown)">${h.rating}</span><span style="font-size:10px;color:var(--text3)">(후기 ${h.revs})</span></div></div><span style="font-size:10px;color:var(--text3)">▼</span></div><div class="hc-det" id="hd-${h.id}">${h.docs.map(d=>`<div style="display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px dashed var(--border)"><div style="width:28px;height:28px;border-radius:50%;background:${d.bg};color:${d.tc};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500">${d.name.slice(0,2)}</div><div style="flex:1"><div style="font-size:12px;font-weight:500">${d.name} <span class="pill pl" style="font-size:9px">${d.spec}</span></div><div style="font-size:10px;color:var(--text3)"><span style="color:#D85A30">★</span>${d.r} · 후기 ${d.rv}</div></div></div>`).join('')}${h.reviews.slice(0,1).map(r=>`<div style="background:var(--cream);border-radius:11px;padding:8px 10px;margin-top:7px;border:1px solid var(--border)"><div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:11px;font-weight:500">🌸 ${r.nick}</span><span class="stars" style="font-size:10px">${'★'.repeat(r.star)}</span></div><div style="font-size:11px;font-weight:500;margin-bottom:2px">${r.title}</div><div style="font-size:11px;color:var(--text2)">${r.body}</div></div>`).join('')}</div></div>`).join('');
+}
+function toggleH(id){const d=document.getElementById('hd-'+id),was=d.classList.contains('open');document.querySelectorAll('.hc-det').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.hc').forEach(x=>x.classList.remove('sel'));if(!was){d.classList.add('open');document.getElementById('hcard-'+id)?.classList.add('sel');selH=id;}else selH=null;}
+function selHosp(id){selH=id;const c=document.getElementById('hcard-'+id);if(c){c.scrollIntoView({behavior:'smooth',block:'nearest'});toggleH(id);}}
+function setFlt(f,btn){fltType=f;document.querySelectorAll('#map-fbar .btn').forEach(b=>{b.classList.remove('btn-f');});btn.classList.add('btn-f');renderPins();}
+function doSearch(){const q=document.getElementById('map-search').value.toLowerCase();renderHospList(HOSPITALS.filter(h=>h.name.toLowerCase().includes(q)||h.addr.toLowerCase().includes(q)));}
+function renderRevH(){document.getElementById('rev-content').innerHTML=HOSPITALS.filter(h=>h.reviews.length>0).map(h=>`<div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><div style="font-size:13px;font-weight:500;flex:1">🏥 ${h.name}</div><span class="stars">${'★'.repeat(Math.round(h.rating))}</span><span style="font-size:12px;font-weight:500;color:var(--brown)">${h.rating}</span></div>${h.reviews.map(r=>`<div style="background:var(--cream);border-radius:11px;padding:8px 10px;margin-bottom:6px;border:1px solid var(--border)"><div style="display:flex;justify-content:space-between"><span style="font-size:11px;font-weight:500">🌸 ${r.nick}</span><span class="stars" style="font-size:11px">${'★'.repeat(r.star)}</span></div><div style="font-size:11px;font-weight:500;margin:2px 0">${r.title}</div><div style="font-size:11px;color:var(--text2)">${r.body}</div></div>`).join('')}</div>`).join('');}
+function revTab(t){['h','d','w'].forEach(s=>s);document.getElementById('rev-content').innerHTML='<div style="text-align:center;padding:20px;color:var(--text3);font-size:12px">탭 준비 중 🌸</div>';if(t==='h')renderRevH();}
+let radarInst=null;
+function initCmp(){const opts=HOSPITALS.filter(h=>h.type==='hospital').map(h=>`<option value="${h.id}">${h.name}</option>`).join('');document.getElementById('cmp-a').innerHTML=opts;document.getElementById('cmp-b').innerHTML=opts;document.getElementById('cmp-b').value='3';renderCmp();}
+function renderCmp(){
+  const ia=parseInt(document.getElementById('cmp-a').value),ib=parseInt(document.getElementById('cmp-b').value);
+  const a=HOSPITALS[ia],b=HOSPITALS[ib];if(!a||!b)return;
+  const rows=[{l:'신선 성공률',va:a.sf+'%',vb:b.sf+'%',best:a.sf>=b.sf?'a':'b'},{l:'동결 성공률',va:a.frz+'%',vb:b.frz+'%',best:a.frz>=b.frz?'a':'b'},{l:'평점',va:a.rating+'',vb:b.rating+'',best:a.rating>=b.rating?'a':'b'},{l:'평균 대기',va:a.wait+'분',vb:b.wait+'분',best:a.wait<=b.wait?'a':'b'},{l:'비용(신선)',va:a.cf+'만원',vb:b.cf+'만원',best:a.cf<=b.cf?'a':'b'}];
+  document.getElementById('cmp-result').innerHTML=`<div style="display:grid;grid-template-columns:1fr 32px 1fr;align-items:stretch"><div class="cmp-card" style="border-radius:13px 0 0 13px;border-right:none"><div style="text-align:center;margin-bottom:7px;font-size:12px;font-weight:500">🏥 ${a.name}</div>${rows.map(r=>`<div class="cmp-row"><span style="color:var(--text2)">${r.l}</span><span class="${r.best==='a'?'cbest':''}">${r.va}</span></div>`).join('')}</div><div style="display:flex;align-items:center;justify-content:center;background:var(--peach);font-size:11px;font-weight:500;color:var(--brown)">VS</div><div class="cmp-card" style="border-radius:0 13px 13px 0;border-left:none"><div style="text-align:center;margin-bottom:7px;font-size:12px;font-weight:500">🏥 ${b.name}</div>${rows.map(r=>`<div class="cmp-row"><span class="${r.best==='b'?'cbest':''}">${r.vb}</span><span style="color:var(--text2);text-align:right">${r.l}</span></div>`).join('')}</div></div>`;
+  document.getElementById('cmp-chart-wrap').style.display='block';
+  if(radarInst){radarInst.destroy();radarInst=null;}
+  radarInst=new Chart(document.getElementById('radarC'),{type:'radar',data:{labels:['신선 성공률','동결 성공률','평점','시설','대기짧음'],datasets:[{label:a.name,data:[a.sf,a.frz,a.rating*20,a.eq*20,(6-Math.min(5,a.wait/10))*20],borderColor:'#C49A8C',backgroundColor:'rgba(196,154,140,.15)',borderWidth:2,pointRadius:3,pointBackgroundColor:'#C49A8C'},{label:b.name,data:[b.sf,b.frz,b.rating*20,b.eq*20,(6-Math.min(5,b.wait/10))*20],borderColor:'#5DCAA5',backgroundColor:'rgba(93,202,165,.15)',borderWidth:2,pointRadius:3,pointBackgroundColor:'#5DCAA5',borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9}},pointLabels:{font:{size:10}}}}}});
+  document.getElementById('radar-leg').innerHTML=`<span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:3px;background:#C49A8C;display:inline-block"></span>${a.name}</span><span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:3px;background:#5DCAA5;display:inline-block"></span>${b.name}</span>`;
+}
+
+/* ══ WELLNESS ══ */
+let wellStage=3;
+const DIET={pre:{tip:'난소 기능 향상에 집중해요. 항산화 식품과 단백질을 충분히 섭취해요.',meals:[{t:'아침',f:'오트밀 + 블루베리 + 아몬드',k:'380kcal'},{t:'점심',f:'현미밥 + 고등어구이 + 시금치나물',k:'520kcal'},{t:'저녁',f:'닭가슴살 샐러드 + 아보카도',k:'450kcal'},{t:'간식',f:'호두 + 석류주스',k:'200kcal'}],good:[{e:'🫐',n:'블루베리',w:'항산화'},{e:'🐟',n:'고등어',w:'오메가3'},{e:'🥑',n:'아보카도',w:'엽산'},{e:'🥚',n:'달걀',w:'단백질'},{e:'🥦',n:'브로콜리',w:'엽산'},{e:'🌰',n:'호두',w:'비타민E'}]},stimulation:{tip:'⚠️ 과배란 유도기! 단백질·수분을 충분히, 짠 음식은 피해요.',meals:[{t:'아침',f:'달걀 2개 + 그릭요거트',k:'360kcal'},{t:'점심',f:'닭가슴살 덮밥 + 미역국',k:'540kcal'},{t:'저녁',f:'연두부찌개 + 현미밥',k:'470kcal'},{t:'수분',f:'물 2L 이상 + 저염 전해질',k:'-'}],good:[{e:'🥚',n:'달걀',w:'단백질'},{e:'🍗',n:'닭가슴살',w:'고단백'},{e:'🥬',n:'미역',w:'미네랄'},{e:'💧',n:'수분',w:'OHSS예방'},{e:'🍌',n:'바나나',w:'칼륨'},{e:'🫐',n:'베리류',w:'항산화'}]},retrieval:{tip:'🛋️ 채취 직후! 부드러운 음식과 충분한 수분이 핵심이에요.',meals:[{t:'아침',f:'미음 또는 죽 + 두유',k:'250kcal'},{t:'점심',f:'흰죽 + 계란찜 + 연두부',k:'340kcal'},{t:'저녁',f:'닭죽 + 애호박나물',k:'390kcal'},{t:'주의',f:'짠 음식·가공식품·탄산 금지',k:'-'}],good:[{e:'🍚',n:'죽·미음',w:'소화 용이'},{e:'🥚',n:'계란찜',w:'단백질'},{e:'🧆',n:'연두부',w:'부드러운'},{e:'💧',n:'수분',w:'OHSS예방'},{e:'🍵',n:'캐모마일차',w:'진정'},{e:'🍌',n:'바나나',w:'소화 쉬움'}]},tww:{tip:'💜 착상을 돕는 따뜻하고 영양 풍부한 식단을 유지해요.',meals:[{t:'아침',f:'두유 + 통밀 토스트 + 아보카도',k:'380kcal'},{t:'점심',f:'따뜻한 현미밥 + 소고기미역국',k:'540kcal'},{t:'저녁',f:'연어구이 + 고구마 + 시금치',k:'480kcal'},{t:'간식',f:'석류 스무디 + 호두',k:'220kcal'}],good:[{e:'🥩',n:'소고기',w:'철분'},{e:'🐟',n:'연어',w:'오메가3'},{e:'🍠',n:'고구마',w:'베타카로틴'},{e:'🌰',n:'호두',w:'항산화'},{e:'🍑',n:'석류',w:'에스트로겐'},{e:'🫘',n:'검은콩',w:'이소플라본'}]},early:{tip:'🌱 임신 초기! 엽산이 가장 중요해요.',meals:[{t:'아침',f:'크래커 + 치즈 + 생강차',k:'280kcal'},{t:'점심',f:'현미밥 + 된장찌개 + 고등어조림',k:'560kcal'},{t:'저녁',f:'닭가슴살 채소찜 + 잡곡밥',k:'490kcal'},{t:'간식',f:'그릭요거트 + 블루베리',k:'200kcal'}],good:[{e:'🥦',n:'브로콜리',w:'엽산 최다'},{e:'🥚',n:'달걀',w:'콜린'},{e:'🐟',n:'고등어',w:'DHA'},{e:'🧀',n:'유제품',w:'칼슘'},{e:'🍋',n:'레몬',w:'입덧 완화'},{e:'🌾',n:'잡곡밥',w:'식이섬유'}]}};
+const SUPP={pre:[{e:'💊',n:'엽산',dose:'400~800mcg/일',r:'난자 질 개선',imp:5,bg:'#D6F5EC',ic:'#2E7D62'},{e:'🌊',n:'오메가-3',dose:'1000~2000mg/일',r:'난자 세포막 건강',imp:5,bg:'#D6EEFF',ic:'#2E5F8B'},{e:'☀️',n:'비타민D3',dose:'2000~4000IU/일',r:'난소 기능 개선',imp:4,bg:'#FFF3C4',ic:'#7A6020'},{e:'🔴',n:'코엔자임Q10',dose:'200~600mg/일',r:'난자 질 향상',imp:4,bg:'#FBEAF0',ic:'#72243E'},{e:'🌿',n:'마그네슘',dose:'300~400mg/일',r:'스트레스 완화',imp:3,bg:'#E1F5EE',ic:'#085041'}],stimulation:[{e:'💊',n:'엽산',dose:'800mcg/일',r:'지속 복용 필수',imp:5,bg:'#D6F5EC',ic:'#2E7D62'},{e:'🔴',n:'코엔자임Q10',dose:'400~600mg/일',r:'과배란 중 용량 증가 추천',imp:5,bg:'#FBEAF0',ic:'#72243E'},{e:'🌊',n:'오메가-3',dose:'2000mg/일',r:'염증 억제',imp:4,bg:'#D6EEFF',ic:'#2E5F8B'},{e:'☀️',n:'비타민D3',dose:'계속 복용',r:'착상 준비',imp:4,bg:'#FFF3C4',ic:'#7A6020'}],retrieval:[{e:'💊',n:'엽산',dose:'복용 유지',r:'지속 복용',imp:5,bg:'#D6F5EC',ic:'#2E7D62'},{e:'🌿',n:'프로바이오틱스',dose:'1~2캡슐/일',r:'장 건강·면역',imp:4,bg:'#E1F5EE',ic:'#085041'},{e:'☀️',n:'비타민D3',dose:'계속 복용',r:'착상 준비',imp:4,bg:'#FFF3C4',ic:'#7A6020'}],tww:[{e:'💊',n:'엽산',dose:'800mcg/일',r:'착상 및 초기 발달',imp:5,bg:'#D6F5EC',ic:'#2E7D62'},{e:'🌊',n:'오메가-3',dose:'1000~2000mg/일',r:'착상 환경 개선',imp:5,bg:'#D6EEFF',ic:'#2E5F8B'},{e:'☀️',n:'비타민D3',dose:'계속 복용',r:'착상 성공률 연관',imp:5,bg:'#FFF3C4',ic:'#7A6020'},{e:'🌿',n:'마그네슘',dose:'300mg/일',r:'자궁 수축 완화',imp:4,bg:'#E1F5EE',ic:'#085041'},{e:'🩺',n:'프로게스테론(처방)',dose:'의사 처방대로',r:'황체 호르몬 유지 필수',imp:5,bg:'#FBEAF0',ic:'#72243E'}],early:[{e:'💊',n:'엽산(최우선)',dose:'400~800mcg/일',r:'신경관 결손 예방',imp:5,bg:'#D6F5EC',ic:'#2E7D62'},{e:'🌊',n:'DHA',dose:'200~600mg/일',r:'태아 뇌·눈 발달',imp:5,bg:'#D6EEFF',ic:'#2E5F8B'},{e:'☀️',n:'비타민D3',dose:'계속 복용',r:'태아 뼈 발달',imp:4,bg:'#FFF3C4',ic:'#7A6020'},{e:'⚡',n:'철분',dose:'27mg/일',r:'태아 혈액 공급',imp:4,bg:'#FAEEDA',ic:'#633806'},{e:'🧀',n:'칼슘',dose:'1000mg/일',r:'태아 뼈·치아 발달',imp:4,bg:'#EDE0FF',ic:'#5E3D8B'}]};
+const BAN_FOOD=[{e:'☕',n:'카페인',lv:'danger',r:'하루 200mg 이하. 과배란·이식 시기 최대한 줄여요.'},{e:'🍺',n:'알코올',lv:'danger',r:'완전 금지. 난자 질 저하·착상 방해.'},{e:'🚬',n:'흡연·간접흡연',lv:'danger',r:'완전 금지. 성공률 50% 이상 감소.'},{e:'🍣',n:'날 생선·날 고기',lv:'danger',r:'리스테리아 감염 위험. 회·육회 금지.'},{e:'🐟',n:'수은 많은 생선',lv:'danger',r:'참치·상어·황새치 제한.'},{e:'🍵',n:'특정 허브차',lv:'caution',r:'쑥·라즈베리잎·감초 주의.'},{e:'🧂',n:'고염분 음식',lv:'caution',r:'OHSS 위험 증가. 라면·젓갈 주의.'},{e:'🥤',n:'탄산·단 음료',lv:'caution',r:'혈당 급등·염증 촉진.'}];
+const BAN_DRUG=[{e:'💊',n:'이부프로펜(NSAIDs)',lv:'danger',r:'착상 방해. 타이레놀로 대체 권장.'},{e:'💊',n:'아스피린 고용량',lv:'danger',r:'처방 외 고용량 금지.'},{e:'🌿',n:'한약·생약 임의복용',lv:'danger',r:'홍삼·당귀 등 호르몬 교란 가능. 전문의 확인 필수.'},{e:'💉',n:'생백신(임의)',lv:'caution',r:'임신 중 생백신 주의.'},{e:'💊',n:'자극성 변비약',lv:'caution',r:'자궁 수축 유발 가능.'}];
+const BAN_HABIT=[{e:'🛁',n:'고온 사우나·찜질방',lv:'danger',r:'난소 과열·배아 손상. 과배란~투웹 절대 금지.'},{e:'🏋️',n:'격렬한 운동',lv:'danger',r:'과배란 중·이식 후 달리기·웨이트 금지.'},{e:'🛌',n:'극도의 스트레스',lv:'caution',r:'코르티솔 상승이 착상 방해 가능.'},{e:'✈️',n:'장거리 비행',lv:'caution',r:'이식 전후 2주는 피해요.'},{e:'💆',n:'복부 강한 마사지',lv:'caution',r:'복부·요추 강한 자극 금지.'}];
+function renderWellStage(){document.getElementById('well-stage-sel').innerHTML=STAGE_NAMES.map((n,i)=>`<button class="btn btn-sm${i===wellStage?' btn-f':''}" onclick="setWellStage(${i})" style="border-radius:20px;margin-bottom:3px">${n}</button>`).join('');}
+function setWellStage(i){wellStage=i;renderWellStage();const t=document.querySelector('#well-snb .snb.on')?.textContent||'';if(t.includes('식단'))renderDiet();else if(t.includes('영양'))renderSupp();}
+function wellTab(t){['diet','supp','ban'].forEach(s=>document.getElementById('well-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#well-snb .snb').forEach((b,i)=>b.classList.toggle('on',['diet','supp','ban'][i]===t));if(t==='diet')renderDiet();if(t==='supp')renderSupp();if(t==='ban')renderBan();}
+function renderDiet(){const d=DIET[STAGE_KEYS[wellStage]];document.getElementById('diet-content').innerHTML=`<div class="notice">${d.tip}</div><div class="card"><div class="ct">🍽️ 오늘의 추천 식단</div>${d.meals.map(m=>`<div style="display:flex;gap:7px;padding:7px 0;border-bottom:1.5px dashed var(--border);align-items:flex-start"><div style="font-size:11px;font-weight:500;color:var(--brown);min-width:30px">${m.t}</div><div style="flex:1;font-size:11px;color:var(--text2)">${m.f}</div><div style="font-size:10px;color:var(--text3)">${m.k}</div></div>`).join('')}</div><div class="card"><div class="ct">🌿 추천 식품</div><div class="food-grid">${d.good.map(f=>`<div class="food-card good"><div style="font-size:20px;margin-bottom:3px">${f.e}</div><div style="font-size:10px;font-weight:500">${f.n}</div><div style="font-size:9px;color:var(--text3)">${f.w}</div></div>`).join('')}</div></div>`;}
+function renderSupp(){const d=SUPP[STAGE_KEYS[wellStage]];document.getElementById('supp-content').innerHTML=`<div class="notice">🌷 식사 후 복용하면 흡수가 더 좋아요.</div><div class="card"><div class="ct">💊 ${STAGE_NAMES[wellStage]} 추천 영양제</div>${d.map(s=>`<div class="supp-it"><div class="supp-ico" style="background:${s.bg};color:${s.ic}">${s.e}</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500">${s.n}</div><div style="font-size:10px;color:var(--text3)">${s.dose}</div><div style="font-size:11px;color:var(--text2);margin-top:1px">${s.r}</div><div class="imp-bar"><div class="imp-fill" style="width:${s.imp*20}%;background:${s.ic}"></div></div></div><span class="pill" style="background:${s.bg};color:${s.ic};font-size:9px;flex-shrink:0">${'★'.repeat(s.imp)}</span></div>`).join('')}</div>`;}
+function renderBan(){document.getElementById('ban-food-sec').innerHTML=`<div class="warn">아래 식품은 시술 기간 피해주세요.</div>${BAN_FOOD.map(f=>`<div class="ban-it ${f.lv}"><span style="font-size:18px;flex-shrink:0;margin-top:1px">${f.e}</span><div><div style="font-size:12px;font-weight:500;color:${f.lv==='danger'?'var(--red)':'#7A6020'}">${f.n} <span class="pill ${f.lv==='danger'?'prd':'py'}">${f.lv==='danger'?'금지':'주의'}</span></div><div style="font-size:11px;color:var(--text2);line-height:1.5;margin-top:2px">${f.r}</div></div></div>`).join('')}`;document.getElementById('ban-drug-sec').innerHTML=`<div class="warn">⚠️ 아래 약물은 반드시 의사 상담 후 복용하세요!</div>${BAN_DRUG.map(d=>`<div class="ban-it ${d.lv}"><span style="font-size:18px;flex-shrink:0;margin-top:1px">${d.e}</span><div><div style="font-size:12px;font-weight:500;color:${d.lv==='danger'?'var(--red)':'#7A6020'}">${d.n} <span class="pill ${d.lv==='danger'?'prd':'py'}">${d.lv==='danger'?'금지':'주의'}</span></div><div style="font-size:11px;color:var(--text2);line-height:1.5;margin-top:2px">${d.r}</div></div></div>`).join('')}`;document.getElementById('ban-habit-sec').innerHTML=`<div class="notice">생활 습관도 성공률에 영향을 줘요 🌿</div>${BAN_HABIT.map(h=>`<div class="ban-it ${h.lv}"><span style="font-size:18px;flex-shrink:0;margin-top:1px">${h.e}</span><div><div style="font-size:12px;font-weight:500;color:${h.lv==='danger'?'var(--red)':'#7A6020'}">${h.n} <span class="pill ${h.lv==='danger'?'prd':'py'}">${h.lv==='danger'?'절대금지':'주의'}</span></div><div style="font-size:11px;color:var(--text2);line-height:1.5;margin-top:2px">${h.r}</div></div></div>`).join('')};}
+function banTab(t){['food','drug','habit'].forEach(s=>document.getElementById('ban-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#ban-snb .snb').forEach((b,i)=>b.classList.toggle('on',['food','drug','habit'][i]===t));}
+
+/* ══ COMMUNITY ══ */
+function commTab(t){['feed','tww','protocol','success','write'].forEach(s=>document.getElementById('comm-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#comm-snb .snb').forEach((b,i)=>b.classList.toggle('on',['feed','tww','protocol','success','write'][i]===t));if(t==='feed')renderCommunity();if(t==='tww')renderPostsTo([...POSTS,...userPosts].filter(p=>p.board==='tww'),'tww-posts');if(t==='protocol')renderPostsTo([...POSTS,...userPosts].filter(p=>p.board==='protocol'),'protocol-list');if(t==='success')renderPostsTo([...POSTS,...userPosts].filter(p=>p.board==='success'),'success-list');}
+function renderCommunity(){renderPostsTo([...POSTS,...userPosts],'post-list');}
+function renderPostsTo(posts,id){document.getElementById(id).innerHTML=posts.length===0?'<div style="font-size:12px;color:var(--text3);text-align:center;padding:12px">아직 글이 없어요 🌿</div>':posts.map(p=>`<div class="post"><div class="post-hd"><div class="avt" style="background:${p.ab};color:${p.ac}">${p.nick.slice(0,2)}</div><div><div style="font-size:12px;font-weight:500">${p.title}</div><div style="font-size:10px;color:var(--text3)">${p.nick} · 익명</div></div></div><div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:7px">${p.body}</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">${p.tags.map(t=>`<span class="pill pp" style="font-size:9px">${t}</span>`).join('')}</div><div style="display:flex;gap:8px"><button style="font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer" onclick="likePost(${p.id})">♡ ${p.likes}</button><button style="font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer">💬 댓글</button></div></div>`).join('');}
+function likePost(id){const p=[...POSTS,...userPosts].find(x=>x.id===id);if(p)p.likes++;renderCommunity();}
+function submitPost(){const title=document.getElementById('wr-title').value.trim(),body=document.getElementById('wr-body').value.trim();if(!title||!body){alert('제목과 내용을 입력해주세요 🌸');return;}const rc=AVTS[Math.floor(Math.random()*AVTS.length)];userPosts.unshift({id:Date.now(),nick:NICKS[Math.floor(Math.random()*NICKS.length)],ab:rc[0],ac:rc[1],title,body,tags:[],likes:0,board:document.getElementById('wr-board').value});document.getElementById('wr-title').value='';document.getElementById('wr-body').value='';alert('익명으로 등록됐어요 🌷');commTab('feed');}
+
+/* ══ EXERCISE ANIMATION ══ */
+const EX_LIST=[
+  {key:'walk',label:'🚶 같이 걷기',time:'20분',steps:['🌸 같이 출발! 평지에서 천천히 시작해요.','💕 팔을 자연스럽게 흔들며 걸어요.','🌿 숨이 차지 않는 속도가 좋아요.','✨ 15분! 속도 줄여도 괜찮아요.','🌷 쿨다운! 오늘도 완주했어요!'],effects:['혈액순환','소화 촉진','스트레스 완화'],bg:'#FFF5F0',draw:'walk'},
+  {key:'stretch',label:'🤸 같이 스트레칭',time:'15분',steps:['🌸 화상통화로 마주보고 시작!','💕 목·어깨를 천천히 풀어요.','🤸 팔을 천천히 위로 뻗어요.','🌿 반대편도! 친구와 거울처럼!','🌷 마무리! 크게 호흡해요.'],effects:['근육 이완','유연성 향상','혈액순환'],bg:'#F8F5FF',draw:'stretch'},
+  {key:'yoga',label:'🧘 같이 명상',time:'20분',steps:['💜 편안하게 앉아 눈을 감아요.','🌸 코로 4초, 7초 참기, 8초 내쉬기.','💕 몸 전체를 천천히 스캔해요.','🌿 친구에게 마음속으로 응원 보내기.','🌷 천천히 눈 떠요 💜'],effects:['스트레스 감소','코르티솔 완화','수면 개선'],bg:'#FAF5FF',draw:'yoga'},
+  {key:'breathe',label:'🌬️ 같이 호흡',time:'10분',steps:['🌬️ 편안히 앉아요.','🌸 코로 4초 들이쉬기.','✋ 7초 동안 숨 멈추기.','💨 입으로 8초 내쉬기.','🌷 자연스럽게 호흡하며 마무리.'],effects:['자궁 이완','착상 환경 개선','심리 안정'],bg:'#FFF8F5',draw:'breathe'},
+];
+let curExIdx=0,exStep=0,exAnimId=null,exT=0;
+const exChats=[{me:false,text:'오늘도 같이 해서 너무 좋아 🌸'},{me:true,text:'응! 혼자였으면 못했을 것 같아 💕'},{me:false,text:'우리 꼭 좋은 소식 들어요 🌷'}];
+const exAutoReplies=['나도 방금 시작! 같이 가자 💕','오늘도 화이팅! 🌸','힘들면 속도 줄여도 돼 💜','거의 다 왔어! 🌷','오늘도 수고했어 💕'];
+function renderExTabs(){document.getElementById('ex-tabs2').innerHTML=EX_LIST.map((e,i)=>`<button class="btn btn-sm${i===curExIdx?' btn-f':''}" style="border-radius:20px" onclick="setExIdx(${i})">${e.label}</button>`).join('');}
+function setExIdx(i){curExIdx=i;exStep=0;exT=0;renderExTabs();renderExStep();renderExEffs();document.getElementById('ex-stage-ttl').textContent=EX_LIST[i].label;document.getElementById('ex-timer').textContent='⏱ '+EX_LIST[i].time;}
+function renderExStep(){const d=EX_LIST[curExIdx];document.getElementById('ex-sdots').innerHTML=d.steps.map((_,i)=>`<div style="width:7px;height:7px;border-radius:50%;background:${i===exStep?'var(--brown)':i<exStep?'var(--brownlt)':'var(--border)'};cursor:pointer;transition:all .25s" onclick="exJump(${i})"></div>`).join('');document.getElementById('ex-stxt').textContent=d.steps[exStep];}
+function renderExEffs(){document.getElementById('ex-effs').innerHTML=EX_LIST[curExIdx].effects.map(e=>`<span class="pill pg">${e}</span>`).join('');}
+function exNext(){const d=EX_LIST[curExIdx];exStep=(exStep+1)%d.steps.length;renderExStep();}
+function exPrev(){exStep=Math.max(0,exStep-1);renderExStep();}
+function exJump(i){exStep=i;renderExStep();}
+let exCanvas,exCtx,exW,exH;
+function startExAnim(){
+  exCanvas=document.getElementById('ex-canvas');if(!exCanvas)return;
+  const rect=exCanvas.getBoundingClientRect();
+  exCanvas.width=rect.width*devicePixelRatio;exCanvas.height=rect.height*devicePixelRatio;
+  exCtx=exCanvas.getContext('2d');exCtx.scale(devicePixelRatio,devicePixelRatio);
+  exW=rect.width;exH=rect.height;
+  if(exAnimId)cancelAnimationFrame(exAnimId);
+  exLoop();renderExStep();renderExEffs();renderExChat();renderExTabs();
+  document.getElementById('ex-stage-ttl').textContent=EX_LIST[curExIdx].label;
+  document.getElementById('ex-timer').textContent='⏱ '+EX_LIST[curExIdx].time;
+}
+function exLoop(){if(!exCtx)return;exCtx.clearRect(0,0,exW,exH);const d=EX_LIST[curExIdx];exCtx.fillStyle=d.bg;exCtx.fillRect(0,0,exW,exH);exDrawBg(d.draw);exDrawTwo(d.draw);exT+=0.016;exAnimId=requestAnimationFrame(exLoop);}
+function exCloud(cx,cy,s){exCtx.fillStyle='rgba(255,255,255,.82)';[[0,0,18],[-14,5,12],[14,5,13],[-6,9,11],[6,9,11]].forEach(([dx,dy,r])=>{exCtx.beginPath();exCtx.arc(cx+dx*s,cy+dy*s,r*s,0,Math.PI*2);exCtx.fill();});}
+function exDrawBg(type){
+  if(type==='walk'){exCtx.fillStyle='#EAF0DC';exCtx.fillRect(0,exH-38,exW,38);exCtx.fillStyle='#D6E8C0';exCtx.beginPath();exCtx.moveTo(0,exH-38);for(let x=0;x<=exW;x+=25)exCtx.lineTo(x,exH-38+Math.sin(exT*0.5+x*0.05)*3);exCtx.lineTo(exW,exH);exCtx.lineTo(0,exH);exCtx.closePath();exCtx.fill();[[50,22,0.8],[exW-60,18,0.6],[exW/2,32,0.5]].forEach(([cx,cy,s])=>exCloud(cx+Math.sin(exT*0.2)*5,cy,s));}
+  else if(type==='stretch'){exCtx.fillStyle='#F5F0EA';exCtx.fillRect(0,exH-32,exW,32);exCtx.strokeStyle='rgba(240,217,206,.6)';exCtx.lineWidth=1;exCtx.setLineDash([5,4]);exCtx.beginPath();exCtx.moveTo(exW/2,55);exCtx.lineTo(exW/2,exH-32);exCtx.stroke();exCtx.setLineDash([]);exCtx.fillStyle='#B39B95';exCtx.font='10px Noto Sans KR';exCtx.textAlign='center';exCtx.fillText('🤝 함께해요',exW/2,50);}
+  else{const br=(type==='breathe'?48:32)+Math.sin(exT*0.9)*11;['rgba(125,197,255,','rgba(212,83,126,'].forEach((col,ci)=>{const cx=ci===0?exW*0.28:exW*0.72,cy=exH*0.5;[1,1.5,2].forEach((m,i)=>{exCtx.beginPath();exCtx.arc(cx,cy,br*m,0,Math.PI*2);exCtx.strokeStyle=col+(0.12-i*0.03)+')';exCtx.lineWidth=1.5;exCtx.stroke();});});exCtx.fillStyle='#F5F0EA';exCtx.fillRect(0,exH-32,exW,32);}
+}
+function shiftC(hex,amt){const n=parseInt(hex.replace('#',''),16);const r=Math.min(255,Math.max(0,(n>>16)+amt));const g=Math.min(255,Math.max(0,((n>>8)&0xff)+amt));const b=Math.min(255,Math.max(0,(n&0xff)+amt));return`#${((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}`;}
+function exPerson(cx,cy,hair,shirt,skirt,skin,poses,eyeClose=false){
+  const s=0.92;const TORSO=38*s,LEG_U=23*s,LEG_L=20*s,ARM_U=19*s,ARM_L=15*s,HEAD=15*s;
+  const{thL=0.3,thR=-0.3,shL=-0.05,shR=-0.05,uAL=0.4,uAR=-0.4,lAL=-0.2,lAR=-0.2,spine=0,bob=0}=poses;
+  const hx=cx,hy=cy+bob;const svx=hx+Math.sin(spine)*TORSO,svy=hy+Math.cos(spine)*TORSO;
+  const dL=(thA,shA,front)=>{const a=front?1:0.7;exCtx.globalAlpha=a;const tx=hx+Math.sin(thA)*LEG_U,ty=hy+Math.cos(thA)*LEG_U,sx=tx+Math.sin(thA+shA)*LEG_L,sy=ty+Math.cos(thA+shA)*LEG_L;exCtx.strokeStyle=front?skirt:shiftC(skirt,-15);exCtx.lineWidth=8*s;exCtx.lineCap='round';exCtx.beginPath();exCtx.moveTo(hx,hy);exCtx.lineTo(tx,ty);exCtx.stroke();exCtx.strokeStyle=front?skin:shiftC(skin,-20);exCtx.lineWidth=6*s;exCtx.beginPath();exCtx.moveTo(tx,ty);exCtx.lineTo(sx,sy);exCtx.stroke();exCtx.beginPath();exCtx.ellipse(sx+Math.sin(thA+shA)*3,sy+Math.cos(thA+shA)*3,7*s,3*s,thA+shA+0.1,0,Math.PI*2);exCtx.fillStyle=hair;exCtx.fill();exCtx.globalAlpha=1;};
+  thL>thR?[()=>dL(thR,shR,false),()=>dL(thL,shL,true)]:[()=>dL(thL,shL,false),()=>dL(thR,shR,true)].forEach(f=>f());
+  exCtx.save();exCtx.translate(hx,hy);exCtx.rotate(spine);exCtx.fillStyle=skirt;exCtx.beginPath();exCtx.moveTo(-12,-TORSO*0.45);exCtx.quadraticCurveTo(0,-TORSO*0.68,12,-TORSO*0.45);exCtx.lineTo(15,0);exCtx.lineTo(-15,0);exCtx.closePath();exCtx.fill();exCtx.fillStyle=shirt;exCtx.beginPath();exCtx.roundRect(-11,-TORSO,22,TORSO*0.7,8*s);exCtx.fill();exCtx.restore();
+  const dA=(uA,lA)=>{const ux=svx+Math.sin(spine+uA)*ARM_U,uy=svy+Math.cos(spine+uA)*ARM_U,lx=ux+Math.sin(spine+uA+lA)*ARM_L,ly=uy+Math.cos(spine+uA+lA)*ARM_L;exCtx.strokeStyle=shirt;exCtx.lineWidth=6*s;exCtx.lineCap='round';exCtx.beginPath();exCtx.moveTo(svx,svy);exCtx.lineTo(ux,uy);exCtx.stroke();exCtx.strokeStyle=skin;exCtx.lineWidth=5.5*s;exCtx.beginPath();exCtx.moveTo(ux,uy);exCtx.lineTo(lx,ly);exCtx.stroke();exCtx.fillStyle=skin;exCtx.beginPath();exCtx.arc(lx,ly,4*s,0,Math.PI*2);exCtx.fill();};
+  dA(uAL,lAL);dA(uAR,lAR);
+  const nkx=svx+Math.sin(spine)*6*s,nky=svy+Math.cos(spine)*6*s,hdx=nkx+Math.sin(spine)*HEAD*0.5,hdy=nky+Math.cos(spine)*HEAD*0.5;
+  exCtx.strokeStyle=skin;exCtx.lineWidth=4.5*s;exCtx.lineCap='round';exCtx.beginPath();exCtx.moveTo(svx,svy);exCtx.lineTo(nkx,nky);exCtx.stroke();
+  exCtx.save();exCtx.translate(hdx,hdy);exCtx.rotate(spine);
+  exCtx.fillStyle=hair;exCtx.beginPath();exCtx.arc(0,0,HEAD+2,0,Math.PI*2);exCtx.fill();
+  exCtx.fillStyle=skin;exCtx.beginPath();exCtx.arc(0,0,HEAD,0,Math.PI*2);exCtx.fill();
+  exCtx.fillStyle=hair;exCtx.beginPath();exCtx.ellipse(0,-HEAD*0.5,HEAD*0.84,HEAD*0.68,0,-Math.PI,0);exCtx.fill();
+  [-HEAD*0.76,HEAD*0.76].forEach(dx=>{exCtx.fillStyle=hair;exCtx.beginPath();exCtx.ellipse(dx,-HEAD*0.08,HEAD*0.3,HEAD*0.6,dx<0?0.3:-0.3,0,Math.PI*2);exCtx.fill();});
+  if(eyeClose){exCtx.strokeStyle='#5C3D35';exCtx.lineWidth=1.5*s;exCtx.lineCap='round';[-4.5,4.5].forEach(dx=>{exCtx.beginPath();exCtx.arc(dx*s,0,3.2*s,0.1*Math.PI,0.9*Math.PI);exCtx.stroke();});}
+  else{exCtx.fillStyle='#5C3D35';[-4.5,4.5].forEach(dx=>{exCtx.beginPath();exCtx.arc(dx*s,-1*s,2.5*s,0,Math.PI*2);exCtx.fill();exCtx.fillStyle='white';exCtx.beginPath();exCtx.arc(dx*s-0.8,-2*s,0.9*s,0,Math.PI*2);exCtx.fill();exCtx.fillStyle='#5C3D35';});}
+  exCtx.strokeStyle='#C49A8C';exCtx.lineWidth=1.5*s;exCtx.lineCap='round';exCtx.beginPath();exCtx.moveTo(-3.5*s,6.5*s);exCtx.quadraticCurveTo(0,11*s,3.5*s,6.5*s);exCtx.stroke();
+  exCtx.globalAlpha=0.4;[-9,9].forEach(dx=>{exCtx.fillStyle='#FFB3B3';exCtx.beginPath();exCtx.arc(dx*s,4*s,4*s,0,Math.PI*2);exCtx.fill();});exCtx.globalAlpha=1;
+  exCtx.strokeStyle=hair;exCtx.lineWidth=5.5*s;exCtx.lineCap='round';exCtx.beginPath();exCtx.moveTo(HEAD*0.78,0);exCtx.quadraticCurveTo(HEAD*1.3,HEAD*0.5,HEAD*1.0,HEAD*1.05);exCtx.stroke();
+  exCtx.restore();
+}
+function exDrawTwo(type){
+  const cy=exH-46;
+  if(type==='walk'){const c=exT*2.6;const bob=Math.abs(Math.sin(c))*5;exPerson(exW*0.34-Math.sin(c)*4,cy,'#2E5F8B','#D6EEFF','#7DC5FF','#FFD6C0',{thL:0.42*Math.sin(c+0.3),thR:-0.42*Math.sin(c+0.3),shL:-0.45*Math.max(0,Math.sin(c+0.3)),shR:-0.45*Math.max(0,-Math.sin(c+0.3)),uAL:-0.45*Math.sin(c+0.3),uAR:0.45*Math.sin(c+0.3),bob:-bob});exCtx.font='17px serif';exCtx.textAlign='center';exCtx.globalAlpha=0.8+Math.sin(exT*2)*0.2;exCtx.fillText('💕',exW/2,cy-exH*0.42+Math.sin(exT*2)*4);exCtx.globalAlpha=1;exPerson(exW*0.66+Math.sin(c)*4,cy,'#D4537E','#FFE8D6','#FFB3C6','#FFD6C0',{thL:0.42*Math.sin(c),thR:-0.42*Math.sin(c),shL:-0.45*Math.max(0,Math.sin(c)),shR:-0.45*Math.max(0,-Math.sin(c)),uAL:-0.45*Math.sin(c),uAR:0.45*Math.sin(c),bob:-Math.abs(Math.sin(c))*5});}
+  else if(type==='stretch'){const c=exT*0.7;const lift=-Math.PI*0.5*((Math.sin(c)+1)/2);exPerson(exW*0.3,cy,'#2E5F8B','#D6EEFF','#7DC5FF','#FFD6C0',{thL:0.07,thR:-0.07,shL:0,shR:0,uAL:lift-0.1,lAL:-0.15,uAR:Math.PI*0.2*((Math.sin(c)+1)/2),lAR:0.15,spine:0.1*Math.sin(c),bob:-14*((Math.sin(c)+1)/2)});exCtx.font='15px serif';exCtx.textAlign='center';exCtx.fillText('🤝',exW/2,cy-exH*0.52);exPerson(exW*0.7,cy,'#D4537E','#FFE8D6','#FFB3C6','#FFD6C0',{thL:0.07,thR:-0.07,shL:0,shR:0,uAR:lift-0.1,lAR:-0.15,uAL:Math.PI*0.2*((Math.sin(c)+1)/2),lAL:0.15,spine:-0.1*Math.sin(c),bob:-14*((Math.sin(c)+1)/2)});}
+  else{const br=Math.sin(exT*0.85);const flt=Math.sin(exT*0.7)*6;const aH=-Math.PI*0.52+br*0.14;exPerson(exW*0.28,cy+flt,'#2E5F8B','#D6EEFF','#7DC5FF','#FFD6C0',{thL:0.58,thR:-0.58,shL:-0.75,shR:-0.75,uAL:aH,lAL:0.12,uAR:-aH,lAR:0.12,bob:-(1+br)*3},true);exCtx.font='15px serif';exCtx.textAlign='center';exCtx.globalAlpha=0.7;exCtx.fillText('💜',exW/2,cy-exH*0.42+Math.sin(exT*0.7)*5);exCtx.globalAlpha=1;exPerson(exW*0.72,cy+flt*0.9,'#D4537E','#FFE8D6','#FFB3C6','#FFD6C0',{thL:0.58,thR:-0.58,shL:-0.75,shR:-0.75,uAL:aH+0.05,lAL:0.12,uAR:-aH+0.05,lAR:0.12,bob:-(1+br)*3},true);}
+}
+function renderExChat(){const list=document.getElementById('ex-chat-list');list.innerHTML=exChats.slice(-6).map(c=>`<div class="cmsg${c.me?' me':''}"><div class="cav2" style="background:${c.me?'#FFF5F8':'#F5F9FF'};border-color:${c.me?'#FFB3C6':'#7DC5FF'}">${c.me?'🌸':'🌷'}</div><div class="ctxt">${c.text}</div></div>`).join('');list.scrollTop=list.scrollHeight;}
+function exSendChat(){const inp=document.getElementById('ex-cinp');const msg=inp.value.trim();if(!msg)return;exChats.push({me:true,text:msg});inp.value='';renderExChat();setTimeout(()=>{exChats.push({me:false,text:exAutoReplies[Math.floor(Math.random()*exAutoReplies.length)]});renderExChat();},1000+Math.random()*600);}
+
+/* ══ EMBRYO GRADER ══ */
+function embTab(t){['d3','blasto','guide','myemb'].forEach(s=>document.getElementById('emb-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#emb-snb .snb').forEach((b,i)=>b.classList.toggle('on',['d3','blasto','guide','myemb'][i]===t));}
+function getD3Score(){const cells=parseInt(document.getElementById('cell-count').value)||0;const equal=parseInt(document.getElementById('cell-equal').value)||0;const frag=parseInt(document.getElementById('fragmentation').value)||0;const multi=parseInt(document.getElementById('multinuclear').value)||0;const zona=parseInt(document.getElementById('zona').value)||0;let cs=0;if(cells===8)cs=5;else if(cells===7||cells===9)cs=4.5;else if(cells===6||cells===10)cs=4;else if(cells===4||cells===5)cs=2.5;else if(cells===3)cs=1;return{cells,equal,frag,multi,zona,total:cs*0.35+equal*0.25+frag*0.25+multi*0.1+zona*0.05,cellRaw:document.getElementById('cell-count').options[document.getElementById('cell-count').selectedIndex]?.text||'-'};}
+function calcD3Grade(){
+  const sc=getD3Score();if(!sc.cells||!sc.equal||!sc.frag){alert('세포 수, 균등도, 단편화는 반드시 입력해 주세요 🌸');return;}
+  const t=sc.total;let grade,color,icon,implant,advice;
+  if(t>=4.3){grade='A';color='grade-A';icon='🌟';implant='35~45%';advice='최우선 이식 대상이에요. 착상 가능성이 충분히 있어요 🌷';}
+  else if(t>=3.5){grade='B';color='grade-B';icon='✨';implant='25~35%';advice='좋은 배아예요. 이식 시 착상 가능성이 충분해요.';}
+  else if(t>=2.5){grade='C';color='grade-C';icon='🌱';implant='15~25%';advice='착상 가능성이 있어요. Grade D보다 우선 이식을 고려해요.';}
+  else{grade='D';color='grade-D';icon='💙';implant='5~15%';advice='착상 가능성이 낮지만 포기하지 마세요. D등급도 임신에 성공한 사례가 많아요!';}
+  document.getElementById('d3-result').style.display='block';
+  document.getElementById('d3-result').innerHTML=`<div class="grade-display ${color}"><div style="font-size:44px;margin-bottom:6px">${icon}</div><div style="font-family:'Gowun Batang',serif;font-size:42px;font-weight:700;color:${grade==='A'?'#2E7D62':grade==='B'?'#2E5F8B':grade==='C'?'#7A6020':'#8B3A3A'}">Grade ${grade}</div><div style="font-size:12px;opacity:.8;margin-top:4px">예상 착상률 ${implant}</div></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px"><div class="crit-card"><div style="font-size:18px">🔢</div><div style="font-size:10px;color:var(--text2);margin-bottom:2px">세포 수</div><div style="font-size:12px;font-weight:500">${sc.cellRaw}</div><div class="crit-bar"><div class="crit-fill" style="width:${sc.cells===8?100:sc.cells>=6?80:50}%;background:${sc.cells===8?'#5DCAA5':'#EF9F27'}"></div></div></div><div class="crit-card"><div style="font-size:18px">🔴</div><div style="font-size:10px;color:var(--text2);margin-bottom:2px">단편화</div><div style="font-size:12px;font-weight:500">${['','50%+','26~50%','11~25%','1~10%','없음'][sc.frag]||'-'}</div><div class="crit-bar"><div class="crit-fill" style="width:${sc.frag/5*100}%;background:${sc.frag>=4?'#5DCAA5':'#E24B4A'}"></div></div></div><div class="crit-card"><div style="font-size:18px">⚖️</div><div style="font-size:10px;color:var(--text2);margin-bottom:2px">균등도</div><div style="font-size:12px;font-weight:500">${['','심한 불균등','불균등','약간 불균등','','균등'][sc.equal]||'-'}</div><div class="crit-bar"><div class="crit-fill" style="width:${sc.equal/5*100}%;background:${sc.equal>=4?'#5DCAA5':'#EF9F27'}"></div></div></div><div class="crit-card"><div style="font-size:18px">🔬</div><div style="font-size:10px;color:var(--text2);margin-bottom:2px">다핵세포</div><div style="font-size:12px;font-weight:500">${sc.multi===5?'없음':sc.multi===2?'일부':'다수'}</div><div class="crit-bar"><div class="crit-fill" style="width:${sc.multi/5*100}%;background:${sc.multi===5?'#5DCAA5':'#E24B4A'}"></div></div></div></div><div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--text2)">종합 점수</span><span style="font-weight:500;color:var(--brown)">${(t/5*100).toFixed(0)}점</span></div><div class="score-bar"><div class="score-fill" style="width:${t/5*100}%;background:${grade==='A'?'#5DCAA5':grade==='B'?'#7DC5FF':grade==='C'?'#EF9F27':'#E24B4A'}"></div></div></div><div class="card" style="background:linear-gradient(135deg,var(--peach),var(--lav));border-color:var(--brownlt)"><div style="font-size:12px;font-weight:500;color:var(--brown);margin-bottom:5px">🌸 AI 분석 코멘트 (참고용)</div><div style="font-size:12px;line-height:1.8;color:var(--text)">이 배아는 <strong>Grade ${grade}</strong>로 판별됐어요.<br>${advice}<br><br>💙 등급은 하나의 참고 지표예요. 실제 착상 성공은 자궁 상태, 호르몬, 타이밍 등 많은 요인이 함께 작용해요. <strong>포기하지 말고 함께 가봐요 🌸</strong></div></div>`;
+  drawEmbryo(sc.cells,sc.frag,sc.equal,grade);
+}
+function updateD3Preview(){const sc=getD3Score();if(!sc.cells)return;let g='C';if(sc.total>=4.3)g='A';else if(sc.total>=3.5)g='B';else if(sc.total>=2.5)g='C';else g='D';drawEmbryo(sc.cells,sc.frag,sc.equal,g);}
+const eCanvas=()=>document.getElementById('embryo-canvas');
+function drawEmbryo(cells=8,fragScore=5,equalScore=5,grade='A'){
+  const c=eCanvas();if(!c)return;const ec=c.getContext('2d');const W=c.width,H=c.height;ec.clearRect(0,0,W,H);
+  const bg=ec.createRadialGradient(W/2,H/2,10,W/2,H/2,90);bg.addColorStop(0,'rgba(255,248,240,1)');bg.addColorStop(1,'rgba(240,217,206,0.3)');ec.fillStyle=bg;ec.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2,ZR=65;const fp=[0,0.5,0.35,0.2,0.08,0][fragScore]||0;
+  const cc={A:'#7DC5FF',B:'#A8D8A8',C:'#F5C97A',D:'#F5A0A0'}[grade]||'#7DC5FF';
+  const cs={A:'#2E5F8B',B:'#2E7D62',C:'#8B6800',D:'#8B2020'}[grade]||'#2E5F8B';
+  ec.beginPath();ec.arc(cx,cy,ZR,0,Math.PI*2);ec.strokeStyle='rgba(196,154,140,0.5)';ec.lineWidth=5;ec.stroke();ec.fillStyle='rgba(255,248,240,0.15)';ec.fill();
+  const nc=Math.min(cells||8,10);const cr=nc<=4?20:nc<=6?16:nc<=8?13:11;const ir=nc<=4?24:nc<=6?27:32;
+  for(let i=0;i<nc;i++){const a=(i/nc)*Math.PI*2-Math.PI/2;const r=ir+(i%2===0?-6:6)*0.3;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;const sv=equalScore<=2?0.65+Math.random()*0.65:equalScore<=3?0.82+Math.random()*0.3:0.88+Math.random()*0.22;const crr=cr*sv;const cg=ec.createRadialGradient(px-crr*0.3,py-crr*0.3,crr*0.1,px,py,crr);cg.addColorStop(0,'rgba(255,255,255,0.7)');cg.addColorStop(0.5,cc+'CC');cg.addColorStop(1,cc+'88');ec.beginPath();ec.arc(px,py,crr,0,Math.PI*2);ec.fillStyle=cg;ec.fill();ec.strokeStyle=cs;ec.lineWidth=1.5;ec.stroke();ec.beginPath();ec.arc(px+crr*0.1,py+crr*0.1,crr*0.27,0,Math.PI*2);ec.fillStyle='rgba(90,60,50,0.35)';ec.fill();}
+  if(fp>0){for(let i=0;i<Math.floor(fp*28);i++){const a=Math.random()*Math.PI*2;const r=15+Math.random()*42;ec.beginPath();ec.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2+Math.random()*3.5,0,Math.PI*2);ec.fillStyle='rgba(212,83,126,0.38)';ec.fill();}}
+  ec.fillStyle='rgba(139,94,82,0.85)';ec.font='bold 12px sans-serif';ec.textAlign='right';ec.textBaseline='bottom';ec.fillText(`Grade ${grade}`,W-8,H-7);
+  document.getElementById('preview-status').textContent=`Day 3 배아 · ${nc}세포 · Grade ${grade}`;
+}
+function calcBlastoGrade(){
+  const exp=parseInt(document.getElementById('blast-exp').value)||0;const icm=document.getElementById('blast-icm').value;const te=document.getElementById('blast-te').value;const day=parseInt(document.getElementById('blast-day').value)||5;
+  if(!exp||icm==='0'||te==='0'){alert('팽창 단계, ICM, TE 등급을 모두 입력해 주세요 🌸');return;}
+  const es={1:1,2:2,3:3,4:5,5:4.5,6:4}[exp]||0;const is={A:5,B:3.5,C:2}[icm]||0;const ts={A:5,B:3.5,C:2}[te]||0;const db=day===5?0.3:day===7?-0.5:0;const total=(es*0.3+is*0.4+ts*0.3)+db;const code=`${exp}${icm}${te}`;
+  let color,implant;if(total>=4.5){color='grade-A';implant='55~65%';}else if(total>=3.8){color='grade-A';implant='45~55%';}else if(total>=3.0){color='grade-B';implant='35~45%';}else if(total>=2.2){color='grade-C';implant='20~35%';}else{color='grade-D';implant='10~20%';}
+  document.getElementById('blasto-result').style.display='block';
+  document.getElementById('blasto-result').innerHTML=`<div class="grade-display ${color}"><div style="font-size:18px;margin-bottom:4px">🫧 Gardner 등급</div><div style="font-family:'Gowun Batang',serif;font-size:36px;font-weight:700;color:${total>=4?'#2E7D62':total>=3?'#2E5F8B':'#7A6020'}">${code}</div><div style="font-size:12px;opacity:.8;margin-top:4px">Day ${day} · 예상 착상률 ${implant}</div></div><div class="card" style="background:linear-gradient(135deg,var(--sky),var(--lav));border-color:#A8D0F0"><div style="font-size:12px;font-weight:500;color:#2E5F8B;margin-bottom:5px">🌸 AI 분석 코멘트</div><div style="font-size:12px;line-height:1.8;color:var(--text)"><strong>${code}</strong> 배반포예요. Day ${day} 기준 예상 착상률은 <strong>${implant}</strong>이에요.<br>${icm==='A'?'✅ ICM A등급 — 태아가 될 세포가 건강해요.':icm==='B'?'✅ ICM 양호한 수준이에요.':'💙 ICM 세포 수가 적지만 착상은 가능해요.'}<br>${te==='A'?'✅ TE A등급 — 태반 형성에 유리해요.':te==='B'?'✅ TE 양호해요.':'💙 TE가 다소 미흡하지만 포기하지 마세요.'}<br><br>💜 배반포 단계까지 발달한 것 자체가 좋은 신호예요 🌸</div></div>`;
+  drawBlasto(exp,icm,te);
+}
+function updateBlastoPreview(){const exp=parseInt(document.getElementById('blast-exp').value)||0;const icm=document.getElementById('blast-icm').value;const te=document.getElementById('blast-te').value;if(!exp||icm==='0'||te==='0')return;drawBlasto(exp,icm,te);}
+function drawBlasto(exp=4,icm='A',te='A'){
+  const c=document.getElementById('blasto-canvas');if(!c)return;const bc=c.getContext('2d');const W=c.width,H=c.height;bc.clearRect(0,0,W,H);
+  const bg=bc.createRadialGradient(W/2,H/2,10,W/2,H/2,88);bg.addColorStop(0,'rgba(255,248,240,1)');bg.addColorStop(1,'rgba(214,238,255,0.3)');bc.fillStyle=bg;bc.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2;const ZR=Math.min(50+exp*7,76);const cav=ZR*(exp>=4?0.62:exp>=3?0.47:0.33);
+  if(exp<5){bc.beginPath();bc.arc(cx,cy,ZR,0,Math.PI*2);bc.strokeStyle='rgba(196,154,140,0.52)';bc.lineWidth=exp>=4?3:5;bc.stroke();}
+  const tec={A:'#7DC5FF',B:'#A8D8A8',C:'#F5C97A'}[te]||'#7DC5FF';const tes={A:'#2E5F8B',B:'#2E7D62',C:'#8B6800'}[te]||'#2E5F8B';
+  const tn={A:15,B:10,C:6}[te]||8;const tr={A:6.5,B:8.5,C:10.5}[te]||8;const tring=ZR-tr-2;
+  for(let i=0;i<tn;i++){const a=(i/tn)*Math.PI*2;const px=cx+Math.cos(a)*tring,py=cy+Math.sin(a)*tring;const cg=bc.createRadialGradient(px-tr*0.3,py-tr*0.3,1,px,py,tr);cg.addColorStop(0,'rgba(255,255,255,0.8)');cg.addColorStop(1,tec+'99');bc.beginPath();bc.arc(px,py,tr-1,0,Math.PI*2);bc.fillStyle=cg;bc.fill();bc.strokeStyle=tes;bc.lineWidth=1;bc.stroke();}
+  const cvg=bc.createRadialGradient(cx-cav*0.2,cy-cav*0.2,cav*0.1,cx,cy,cav);cvg.addColorStop(0,'rgba(214,238,255,0.6)');cvg.addColorStop(1,'rgba(214,238,255,0.1)');bc.beginPath();bc.arc(cx,cy,cav,0,Math.PI*2);bc.fillStyle=cvg;bc.fill();bc.strokeStyle='rgba(125,197,255,0.4)';bc.lineWidth=1;bc.stroke();
+  const ic={A:'#FFB3C6',B:'#C49A8C',C:'#F5C97A'}[icm]||'#FFB3C6';const is={A:'#D4537E',B:'#8B5E52',C:'#8B6800'}[icm]||'#D4537E';
+  const icount={A:11,B:7,C:4}[icm]||6;const ir={A:21,B:16,C:11}[icm]||15;const ix=cx-cav*0.33,iy=cy-cav*0.13;
+  for(let i=0;i<icount;i++){const a=(i/icount)*Math.PI*2;const r=ir*(i%2===0?0.38:0.68);const px=ix+Math.cos(a)*r,py=iy+Math.sin(a)*r;const cr={A:5,B:5.5,C:6.5}[icm]||5;const cg=bc.createRadialGradient(px-cr*0.3,py-cr*0.3,1,px,py,cr);cg.addColorStop(0,'rgba(255,255,255,0.8)');cg.addColorStop(1,ic+'CC');bc.beginPath();bc.arc(px,py,cr,0,Math.PI*2);bc.fillStyle=cg;bc.fill();bc.strokeStyle=is;bc.lineWidth=1;bc.stroke();}
+  bc.fillStyle='rgba(139,94,82,0.65)';bc.font='9px sans-serif';bc.textAlign='center';bc.textBaseline='middle';bc.fillText('ICM',ix,iy);bc.fillText('TE',cx+cav*0.58,cy-cav*0.28);
+  bc.fillStyle='rgba(139,94,82,0.85)';bc.font='bold 11px sans-serif';bc.textAlign='right';bc.textBaseline='bottom';bc.fillText(`${exp}${icm}${te}`,W-8,H-7);
+  document.getElementById('blasto-status').textContent=`배반포 · ${exp}${icm}${te} · 팽창 단계 ${exp}`;
+}
+let myEmbryos=[],isFrozen=false;
+function setFrz(v){isFrozen=v;document.getElementById('frz-y').style.cssText=v?'background:var(--peach);color:var(--brown);border-color:var(--brownlt)':'';document.getElementById('frz-n').style.cssText=!v?'background:var(--peach);color:var(--brown);border-color:var(--brownlt)':'';}
+function addMyEmbryo(){const num=document.getElementById('my-num').value.trim(),grade=document.getElementById('my-grade').value.trim();if(!num||!grade){alert('배아 번호와 등급을 입력해주세요 🌸');return;}myEmbryos.push({num,stage:document.getElementById('my-stage').value,grade,cells:document.getElementById('my-cells').value,frag:document.getElementById('my-frag').value,frozen:isFrozen,note:document.getElementById('my-note').value,date:new Date().toLocaleDateString('ko-KR')});['my-num','my-grade','my-cells','my-note'].forEach(id=>document.getElementById(id).value='');renderMyEmbryos();}
+function renderMyEmbryos(){if(myEmbryos.length===0){document.getElementById('my-embryo-list').innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:14px">아직 기록된 배아가 없어요 🌿</div>';return;}document.getElementById('my-embryo-list').innerHTML=myEmbryos.map((e,i)=>{const g=e.grade.toUpperCase();const fl=g.includes('A')?'A':g.includes('B')?'B':g.includes('C')?'C':'D';const gb={A:'#D6F5EC',B:'#D6EEFF',C:'#FFF3C4',D:'#FFE8E8'}[fl]||'#FFE8D6';const gc={A:'#2E7D62',B:'#2E5F8B',C:'#7A6020',D:'#8B2020'}[fl]||'#8B5E52';return`<div style="background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:.875rem;margin-bottom:8px;display:flex;align-items:center;gap:10px"><div style="width:42px;height:42px;border-radius:12px;background:${gb};color:${gc};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:'Gowun Batang',serif;flex-shrink:0;border:2px solid ${gc}44">${e.grade.length<=2?e.grade:e.grade.slice(0,2)}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${e.num} <span class="pill ${e.frozen?'psk':'pp'}" style="font-size:9px">${e.frozen?'❄️ 동결':'🌸 신선'}</span></div><div style="font-size:11px;color:var(--text2);margin-top:1px">${e.stage} · ${e.cells||'-'} · ${e.frag}</div>${e.note?`<div style="font-size:10px;color:var(--text3);margin-top:1px">${e.note}</div>`:''}<div style="font-size:10px;color:var(--text3);margin-top:1px">${e.date}</div></div><button class="btn btn-sm" style="color:var(--red);flex-shrink:0" onclick="delEmbryo(${i})">삭제</button></div>`;}).join('');}
+function delEmbryo(i){myEmbryos.splice(i,1);renderMyEmbryos();}
+
+/* ══ MORE: DRUG ══ */
+let drugCat='all';
+const DCAT_LABELS=['전체','과배란 유도제','길항제','성숙 유도','황체 보강','기타'];
+const DCAT_KEYS=['all','gonadotropin','antagonist','trigger','progesterone','etc'];
+function renderDrugs(){document.getElementById('drug-fbar').innerHTML=DCAT_LABELS.map((n,i)=>`<button class="btn btn-sm${i===0?' btn-f':''}" style="border-radius:20px;margin-bottom:3px" onclick="setDrugCat('${DCAT_KEYS[i]}',this)">${n}</button>`).join('');filterDrugs();}
+function setDrugCat(c,btn){drugCat=c;document.querySelectorAll('#drug-fbar .btn').forEach(b=>b.classList.remove('btn-f'));btn.classList.add('btn-f');filterDrugs();}
+function filterDrugs(){const q=(document.getElementById('drug-search')?.value||'').toLowerCase();const f=DRUGS.filter(d=>(drugCat==='all'||d.cat===drugCat)&&(!q||d.n.toLowerCase().includes(q)||d.b.toLowerCase().includes(q)));const mx=f.length?Math.max(...f.map(d=>d.max)):1;document.getElementById('drug-list').innerHTML=f.length===0?'<div style="font-size:12px;color:var(--text3);text-align:center;padding:12px">검색 결과가 없어요 🌿</div>':f.map(d=>`<div class="drug-it"><div class="dico">💊</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500">${d.n}</div><div style="font-size:10px;color:var(--text3)">${d.b} · ${d.u} ${d.ins?'<span class="pill pm" style="font-size:9px">급여</span>':'<span class="pill py" style="font-size:9px">비급여</span>'}</div><div style="display:flex;align-items:center;gap:5px;margin-top:3px"><div class="dbar" style="flex:1"><div class="dfill" style="width:${Math.round(d.avg/mx*100)}%"></div></div><span style="font-size:10px;color:var(--text3)">${d.min.toLocaleString()}~${d.max.toLocaleString()}</span></div></div><div style="text-align:right"><div style="font-size:13px;font-weight:500;color:var(--brown)">${d.avg.toLocaleString()}원</div><div style="font-size:9px;color:var(--text3)">평균</div></div></div>`).join('');}
+
+/* ══ MORE: ALARM ══ */
+function renderAlarms(){const rL={daily:'매일',weekday:'평일만'};document.getElementById('alarm-list').innerHTML=ALARMS.length===0?'<div style="font-size:12px;color:var(--text3)">등록된 알람이 없어요 🌿</div>':ALARMS.map(a=>`<div class="al-it"><div class="al-time">${a.time}</div><div style="flex:1"><div style="font-size:12px;font-weight:500">${a.n} <span class="pill pp" style="font-size:9px">${a.dose}</span></div><div style="font-size:10px;color:var(--text3)">${a.route} · ${rL[a.rep]||a.rep}${a.note?' · '+a.note:''}</div></div><button class="sw ${a.on?'on':'off'}" onclick="togAl(${a.id})"></button><button class="btn btn-sm btn-r" onclick="delAl(${a.id})">삭제</button></div>`).join('');}
+function togAl(id){const a=ALARMS.find(x=>x.id===id);if(a)a.on=!a.on;renderAlarms();}
+function delAl(id){ALARMS=ALARMS.filter(a=>a.id!==id);renderAlarms();}
+function addAlarm(){const n=document.getElementById('al-name').value.trim(),t=document.getElementById('al-time').value;if(!n||!t){alert('약물명과 시간을 입력해 주세요 🌸');return;}ALARMS.push({id:Date.now(),n,dose:document.getElementById('al-dose').value||'-',route:document.getElementById('al-route').value,time:t,rep:document.getElementById('al-repeat').value,note:document.getElementById('al-note').value,on:true});['al-name','al-dose','al-note'].forEach(id=>document.getElementById(id).value='');renderAlarms();}
+function checkAlarms(){const now=new Date(),cur=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');const due=ALARMS.filter(a=>a.on&&a.time===cur);if(due.length){document.getElementById('al-ring-body').textContent=due.map(a=>`${a.n} ${a.dose}`).join(', ');document.getElementById('al-ring').classList.add('show');}}
+function dismissAlarm(){document.getElementById('al-ring').classList.remove('show');}
+
+/* ══ MORE: STATS ══ */
+let CI={};
+function initStats(){setTimeout(()=>drawTrend(),50);}
+function moreTab(t){['drug','alarm','stats','subsidy'].forEach(s=>document.getElementById('more-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#more-snb .snb').forEach((b,i)=>b.classList.toggle('on',['drug','alarm','stats','subsidy'][i]===t));if(t==='stats')initStats();if(t==='subsidy')renderNational();}
+function statTab(t){['overall','age','attempt','method'].forEach(s=>document.getElementById('stat-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#stat-snb2 .snb').forEach((b,i)=>b.classList.toggle('on',['overall','age','attempt','method'][i]===t));setTimeout(()=>{if(t==='overall')drawTrend();if(t==='age')drawAge();if(t==='attempt')drawAttempt();if(t==='method')drawMethod();},50);}
+function drawSB(id,data,color='#C49A8C'){document.getElementById(id).innerHTML=data.map(d=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:2px"><span>${d.l}</span><span style="font-weight:500;color:var(--brown)">${d.p}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${d.p}%;background:${color}"></div></div></div>`).join('');}
+function drawTrend(){if(CI.t)CI.t.destroy();CI.t=new Chart(document.getElementById('trendC'),{type:'line',data:{labels:['2018','2019','2020','2021','2022','2023'],datasets:[{label:'신선',data:[37,39,40,41,42,43],borderColor:'#C49A8C',backgroundColor:'rgba(196,154,140,0.1)',tension:0.4,fill:true,borderWidth:2,pointRadius:3,pointBackgroundColor:'#C49A8C'},{label:'동결',data:[30,32,34,36,37,39],borderColor:'#5DCAA5',backgroundColor:'rgba(93,202,165,0.1)',tension:0.4,fill:true,borderWidth:2,pointRadius:3,pointBackgroundColor:'#5DCAA5',borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:20,max:55,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(240,217,206,0.4)'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});}
+function drawAge(){drawSB('age-bars',[{l:'20대',p:52},{l:'30~34세',p:47},{l:'35~39세',p:38},{l:'40~44세',p:24},{l:'45세+',p:10}]);if(CI.a)CI.a.destroy();CI.a=new Chart(document.getElementById('ageC'),{type:'bar',data:{labels:['20대','30~34','35~39','40~44','45+'],datasets:[{data:[52,47,38,24,10],backgroundColor:['#C49A8C','#D4A882','#E0C0A0','#ECD4C0','#F5EAE0'],borderRadius:6,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:60,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(240,217,206,0.4)'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});}
+function drawAttempt(){drawSB('attempt-bars',[{l:'1회',p:42},{l:'2회 누적',p:63},{l:'3회 누적',p:78},{l:'4회 누적',p:86},{l:'5회+',p:90}],'#5DCAA5');if(CI.att)CI.att.destroy();CI.att=new Chart(document.getElementById('attemptC'),{type:'line',data:{labels:['1회','2회','3회','4회','5+'],datasets:[{data:[42,63,78,86,90],borderColor:'#5DCAA5',backgroundColor:'rgba(93,202,165,0.12)',tension:0.4,fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#5DCAA5'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(240,217,206,0.4)'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});}
+function drawMethod(){drawSB('method-bars',[{l:'신선(IVF)',p:42},{l:'신선(ICSI)',p:44},{l:'동결 이식',p:38},{l:'자연주기',p:28},{l:'PGT 병행',p:62},{l:'배반포',p:55}]);if(CI.m)CI.m.destroy();CI.m=new Chart(document.getElementById('methodC'),{type:'bar',data:{labels:['신선(IVF)','신선(ICSI)','동결','자연주기','PGT','배반포'],datasets:[{data:[42,44,38,28,62,55],backgroundColor:['#C49A8C','#D4A882','#5DCAA5','#A8D8EA','#7F77DD','#F5A0C0'],borderRadius:6,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{min:0,max:70,ticks:{callback:v=>v+'%',font:{size:9}},grid:{color:'rgba(240,217,206,0.4)'}},y:{ticks:{font:{size:10}},grid:{display:false}}}}});}
+
+/* ══ MORE: SUBSIDY ══ */
+function renderNational(){document.getElementById('nat-content').innerHTML=NAT.map(s=>`<div class="card"><div class="ct">${s.title}</div>${s.rows.map(r=>`<div class="sub-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`).join('');}
+function subTab(t){['national','local','calc'].forEach(s=>document.getElementById('sub-'+s+'-sec').style.display=s===t?'block':'none');document.querySelectorAll('#sub-snb2 .snb').forEach((b,i)=>b.classList.toggle('on',['national','local','calc'][i]===t));if(t==='national')renderNational();if(t==='calc')calcSub();}
+function showRegion(){const r=document.getElementById('region-sel').value,d=REG[r];document.getElementById('region-info').innerHTML=!d?'':`<div class="card"><div class="ct">🌸 ${r} 지자체 지원</div>${d.map(row=>`<div class="sub-row"><span>${row[0]}</span><span>${row[1]}</span></div>`).join('')}</div><div class="notice">시술 전 보건소에 사전 확인 후 신청하세요 🌿</div>`;}
+let calcAge='u44';
+function setCA(v){calcAge=v;document.getElementById('ca1').className='btn btn-sm '+(v==='u44'?'btn-f':'');document.getElementById('ca2').className='btn btn-sm '+(v==='o44'?'btn-f':'');calcSub();}
+function calcSub(){const fresh=parseInt(document.getElementById('calc-fresh')?.value||'1');const insured=calcAge==='u44'&&fresh<=4;const govt=insured?110:60;const el=document.getElementById('calc-result');if(!el)return;el.innerHTML=`<div style="background:var(--lav);border-radius:14px;padding:1rem;border:1px solid #C8B4F0"><div style="font-size:11px;color:#5E3D8B;margin-bottom:7px;font-weight:500">1회 시도 예상 지원</div><div style="display:grid;gap:5px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>건강보험 절감</span><span>${insured?'약 70만원':'비해당'}</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span>정부 난임 지원금</span><span>최대 ${govt}만원</span></div></div><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;border-top:1px solid #C8B4F0;padding-top:7px;margin-top:6px;color:#5E3D8B"><span>총 지원</span><span>최대 ${govt+(insured?70:0)}만원+α</span></div></div><div class="notice" style="margin-top:7px;margin-bottom:0">복지로(bokjiro.go.kr) 또는 주민센터에서 사전 신청 필수예요 🌷</div>`;}
+
+/* ══ INIT ══ */
+if(Notification&&Notification.permission==='default')Notification.requestPermission();
+setInterval(checkAlarms,30000);
+setFrz(false);
+renderHome();
+renderDrugs();
+renderAlarms();
+renderNational();
+renderDiet();
+renderBan();
+initStats();
+</script>
+</body>
+</html>
